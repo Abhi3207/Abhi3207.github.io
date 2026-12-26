@@ -53,6 +53,7 @@ for i, (id, (name, lede, facts, repo)) in enumerate(P.items()):
 {body}
 </main>
 <footer><a class="next panel" href="{nxt}.html"><canvas data-silk="{nxt}" aria-hidden="true"></canvas><span>Next project</span><span class="serif">{P[nxt][0]}</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a></footer>
+<script src="../assets/bot.js"></script>
 <script src="../assets/silk.js"></script>
 </body>
 </html>

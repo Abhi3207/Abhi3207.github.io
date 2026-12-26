@@ -26,12 +26,12 @@ c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.23)))*43758.5)-.5)*.028;gl_FragC
 gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(pr,'a'),2,gl.FLOAT,false,0,0);
 const U=Object.fromEntries([...'rmtskABCD'].map(n=>[n,gl.getUniformLocation(pr,n)]));
 const paint=(s,t)=>{const w=s.c.clientWidth,h=s.c.clientHeight;if(!w||!h)return;const q=Math.min(1,760/w),W=Math.round(w*q),H=Math.round(h*q);
-  if(s.c.width!==W||s.c.height!==H){s.c.width=W;s.c.height=H}if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  if(s.c.width!==W||s.c.height!==H){s.c.width=W;s.c.height=H}if(cv.width<W)cv.width=W;if(cv.height<H)cv.height=H; /* only ever grows: resizing it is slow */
   gl.viewport(0,0,W,H);gl.uniform2f(U.r,W,H);gl.uniform2f(U.m,s.mx,s.my);gl.uniform1f(U.t,t);gl.uniform1f(U.s,s.seed);gl.uniform1f(U.k,s.k);['A','B','C','D'].forEach((n,i)=>gl.uniform3fv(U[n],s.p[i]));gl.drawArrays(gl.TRIANGLES,0,3);
-  s.c.getContext('2d').drawImage(cv,0,0);s.shown=true};
+  s.c.getContext('2d').drawImage(cv,0,cv.height-H,W,H,0,0,W,H);s.shown=true};
 const io=new IntersectionObserver(es=>es.forEach(e=>{const s=all.find(s=>s.c===e.target);s.on=e.isIntersecting}),{rootMargin:'80px'});all.forEach(s=>io.observe(s.c));
 let last=0,T=14;const run=now=>{requestAnimationFrame(run);if(now-last<30)return;const dt=Math.min(.06,(now-last)/1000);last=now;if(!paused)T+=dt;
-  for(const s of all){if(!s.on)continue;if(paused&&s.shown&&s.c.clientWidth===s.w)continue;s.w=s.c.clientWidth;s.mx+=(s.tx-s.mx)*.09;s.my+=(s.ty-s.my)*.09;s.k+=((paused?0:s.f)-s.k)*.07;paint(s,T)}};
+  for(const s of all){if(!s.on||s.c.closest('[inert]'))continue;if(paused&&s.shown&&s.c.clientWidth===s.w)continue;s.w=s.c.clientWidth;s.mx+=(s.tx-s.mx)*.09;s.my+=(s.ty-s.my)*.09;s.k+=((paused?0:s.f)-s.k)*.07;paint(s,T)}};
 all.forEach(s=>paint(s,T));requestAnimationFrame(run)}
 window.motion={get paused(){return paused},toggle(){paused=!paused;document.documentElement.classList.toggle('still',paused);return paused}};
 /* the highlight in the floating menu follows the pointer, then returns to the current section */

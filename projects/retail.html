@@ -4,34 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Retail Store Visit Count case study</title>
-<meta name="claude:search" content="Case study of Retail Store Visit Count. Counting visitors in real time on a camera at the edge, without counting anyone twice. Has a clickable architecture diagram, an interactive figure and notes on the design decisions, in an editorial layout.">
+<meta name="claude:search" content="Case study of Retail Store Visit Count. Counting visitors in real time on a camera at the edge, without counting anyone twice. Has a clickable architecture diagram, an interactive figure and notes on the design decisions, under flowing silk artwork.">
 <meta name="description" content="Counting visitors in real time on a camera at the edge, without counting anyone twice.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-p="retail">
-<header class="cover"><div class="in">
-<nav aria-label="Site"><a href="../index.html">Abhinay Reddy</a><a href="../index.html#work">Experience</a><a href="../index.html#contact">Contact</a></nav>
-<div class="top"><div><h1>Retail Store Visit Count</h1><p class="lede">Counting visitors in real time on a camera at the edge, without counting anyone twice.</p></div><div data-art="retail"></div></div>
-<dl class="facts"><div><dt>Company</dt><dd>Verizon</dd></div><div><dt>Speed</dt><dd>35–40 fps, up from 12–20</dd></div><div><dt>Cost</dt><dd>50% less compute and infrastructure</dd></div><div><dt>Built with</dt><dd>YOLO, RF-DETR, ByteTrack, Deep SORT, OAK-D</dd></div></dl>
-</div></header>
-<script src="../assets/art.js"></script>
+<nav class="dock" aria-label="Site"><a href="../index.html">Home</a><a href="../index.html#work">Work</a><a href="../index.html#code">Open source</a><a href="../index.html#contact">Contact</a></nav>
+<header class="cover panel"><canvas data-silk="retail" aria-hidden="true"></canvas>
+<h1>Retail Store Visit Count</h1><p class="lede">Counting visitors in real time on a camera at the edge, without counting anyone twice.</p>
+<dl class="facts"><div><dt>Company</dt><dd>Verizon</dd></div><div><dt>Speed</dt><dd>35–40 fps, up from 12–20</dd></div><div><dt>Cost</dt><dd>50% less compute and infrastructure</dd></div><div><dt>Built with</dt><dd>YOLO, RF-DETR, ByteTrack, Deep SORT, OAK-D</dd></div></dl></header>
 <script src="../assets/kit.js"></script>
 <main class="in">
 <style>
 .feeds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.feeds canvas{display:block;width:100%;aspect-ratio:16/10;background:#0b0c0f;border-radius:3px}
-.feeds .cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-top:10px}.feeds .cap b{font:500 34px/1.1 Gabarito,Verdana,sans-serif}.feeds .cap span{font-size:15px;color:var(--soft)}
-.real{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);margin-top:18px;padding-top:14px}.real b{font:500 34px/1.1 Gabarito,Verdana,sans-serif;margin-right:10px}
+.feeds .cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-top:10px}.feeds .cap b{font:500 34px/1.1 Geist,system-ui,sans-serif}.feeds .cap span{font-size:15px;color:var(--soft)}
+.real{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);margin-top:18px;padding-top:14px}.real b{font:500 34px/1.1 Geist,system-ui,sans-serif;margin-right:10px}
 .iou{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}.iou .m{table-layout:fixed;border-collapse:separate;border-spacing:3px}.iou .m td{height:48px;text-align:center;border:0;padding:0;vertical-align:middle;font-size:15px}.iou .m td.w{outline:2.5px solid var(--ink)}.iou .m th{border:0;padding:2px 0;vertical-align:middle}
 .iou .t td:last-child{font-weight:600}
-.num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.num b{display:block;font:500 clamp(32px,4.6vw,56px)/1.1 Gabarito,Verdana,sans-serif}.num>div{border-top:1px solid var(--ink);padding-top:12px}
+.num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.num b{display:block;font:500 clamp(32px,4.6vw,56px)/1.1 Geist,system-ui,sans-serif}.num>div{border-top:1px solid var(--ink);padding-top:12px}
 @media(max-width:760px){.feeds,.iou,.num{grid-template-columns:minmax(0,1fr)}.iou{gap:20px}}
 </style>
+<section class="sec"><div class="head"><h2>Architecture</h2><p>Select a component to see its role.</p></div><figure id="sys"></figure></section>
 <section class="sec"><div class="head"><h2>The same shoppers, seen by two cameras</h2><p>Both views follow the same people through the same store. Only the frame rate differs. When frames are too far apart, a fast walker loses their ID and is counted again.</p></div>
 <figure><div class="night"><div class="ctl" id="c"></div><div class="feeds"><div><canvas id="cvA" role="img" aria-label="Store floor tracked at a low frame rate"></canvas><div class="cap"><span id="la"></span><span><b id="na">0</b> counted</span></div></div><div><canvas id="cvB" role="img" aria-label="Store floor tracked at 36 frames per second"></canvas><div class="cap"><span>36 frames a second</span><span><b id="nb">0</b> counted</span></div></div></div><div class="real"><span><b id="nr">0</b>people walked in</span><button class="btn" id="again" type="button">Start again</button></div></div>
 <figcaption>A toy simulation with invented shoppers. It matches each person to the nearest position in the last frame, which is simpler than the production tracker.</figcaption></figure></section>
 <section class="sec"><div class="num"><div><b>35–40 fps</b>on the device, up from 12–20</div><div><b>50%</b>less compute and infrastructure cost</div><div><b>40%</b>fewer model parameters</div></div></section>
-<section class="sec"><div class="head"><h2>Architecture</h2><p>Select a component to see its role.</p></div><figure id="sys"></figure></section>
+
 <section class="sec"><div class="head"><h2>Keeping someone who is half hidden</h2><p>A tracker compares old boxes with new ones by overlap, called IoU. ByteTrack matches the confident boxes first, then gives the weak ones a second chance instead of throwing them away.</p></div>
 <figure><div class="ctl" id="c2"></div><div class="iou"><table class="m" id="m"></table><table class="t" id="t"></table></div><figcaption>Rows are people from the last frame, columns are boxes in the new one. Outlined cells are matches. Positions are invented, and overlap and matching are computed live.</figcaption></figure></section>
 <section class="sec"><div class="head"><h2>What I built</h2><ul class="did"><li>A real-time visitor tracking system with YOLO, RF-DETR, ByteTrack and Deep SORT on an OAK-D edge camera.</li><li>A fine-tuned RF-DETR that tells customers, agents and security staff apart, so staff do not inflate the count.</li><li>A smaller, faster pipeline: compute and infrastructure cost down by 50%, parameters down by 40%, and frame rate up from 12–20 to 35–40 fps.</li></ul></div></section>
@@ -48,7 +47,7 @@ const paint=()=>{cams.forEach(k=>{const x=k.c.getContext('2d'),s=k.c.width/W;x.s
  [90,230,370,510].forEach(a=>[80,238].forEach(b=>{x.fillStyle='#22252c';x.fillRect(a-35,b,90,82);x.fillStyle='#2e323b';x.fillRect(a-35,b,90,5);x.fillStyle='#181a20';for(let i=1;i<4;i++)x.fillRect(a-35,b+i*21,90,2)}));
  k.t.forEach(t=>{const h=hue[t.id%5];x.strokeStyle=h;x.globalAlpha=.55;x.lineWidth=2.5;x.beginPath();t.tr.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.stroke();x.globalAlpha=1});
  people.forEach(p=>{x.fillStyle='#8d93a1';x.beginPath();x.ellipse(p.x,p.y,6.5,12,0,0,7);x.fill();x.fillStyle='#f1f1f3';x.beginPath();x.arc(p.x,p.y,6,0,7);x.fill()});
- x.font='600 15px Inter,sans-serif';x.lineWidth=2;k.t.forEach(t=>{x.strokeStyle=x.fillStyle=hue[t.id%5];x.strokeRect(t.x-15,t.y-19,30,38);x.fillText(t.id,t.x-14,t.y-24)});k.n.textContent=k.ids});$('#nr').textContent=real};
+ x.font='600 15px Geist,sans-serif';x.lineWidth=2;k.t.forEach(t=>{x.strokeStyle=x.fillStyle=hue[t.id%5];x.strokeRect(t.x-15,t.y-19,30,38);x.fillText(t.id,t.x-14,t.y-24)});k.n.textContent=k.ids});$('#nr').textContent=real};
 const ahead=s=>{for(let i=0;i<s*120;i++)tick(1/120)},start=()=>{reset();ahead(calm?20:5);paint()};
 const set=S=>{cams[0].fps=S.fps;$('#la').textContent=S.fps+' frames a second';start()};
 const size=()=>{cams.forEach(k=>{k.c.width=Math.max(320,k.c.clientWidth*Math.min(2,devicePixelRatio||1));k.c.height=k.c.width*H/W});if(people)paint()};size();
@@ -68,6 +67,7 @@ system('#sys',{w:1100,h:150,groups:[[212,0,676,150,'Per-frame pipeline']],nodes:
 </script>
 
 </main>
-<footer class="next in"><a href="vocalvault.html"><span>Next project</span><span class="serif">VocalVault</span></a></footer>
+<footer><a class="next panel" href="vocalvault.html"><canvas data-silk="vocalvault" aria-hidden="true"></canvas><span>Next project</span><span class="serif">VocalVault</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a></footer>
+<script src="../assets/silk.js"></script>
 </body>
 </html>

@@ -4,29 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Smart AI Coach case study</title>
-<meta name="claude:search" content="Case study of Smart AI Coach. Personal coaching and performance reviews for field technicians, written by a fine-tuned language model. Has a clickable architecture diagram, an interactive figure and notes on the design decisions, in an editorial layout.">
+<meta name="claude:search" content="Case study of Smart AI Coach. Personal coaching and performance reviews for field technicians, written by a fine-tuned language model. Has a clickable architecture diagram, an interactive figure and notes on the design decisions, under flowing silk artwork.">
 <meta name="description" content="Personal coaching and performance reviews for field technicians, written by a fine-tuned language model.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-p="coach">
-<header class="cover"><div class="in">
-<nav aria-label="Site"><a href="../index.html">Abhinay Reddy</a><a href="../index.html#work">Experience</a><a href="../index.html#contact">Contact</a></nav>
-<div class="top"><div><h1>Smart AI Coach</h1><p class="lede">Personal coaching and performance reviews for field technicians, written by a fine-tuned language model.</p></div><div data-art="coach"></div></div>
-<dl class="facts"><div><dt>Company</dt><dd>Verizon</dd></div><div><dt>Result</dt><dd>46% lower on-field error rate</dd></div><div><dt>Built with</dt><dd>flan-t5-xl, QLoRA, Gemini, GKE</dd></div></dl>
-</div></header>
-<script src="../assets/art.js"></script>
+<nav class="dock" aria-label="Site"><a href="../index.html">Home</a><a href="../index.html#work">Work</a><a href="../index.html#code">Open source</a><a href="../index.html#contact">Contact</a></nav>
+<header class="cover panel"><canvas data-silk="coach" aria-hidden="true"></canvas>
+<h1>Smart AI Coach</h1><p class="lede">Personal coaching and performance reviews for field technicians, written by a fine-tuned language model.</p>
+<dl class="facts"><div><dt>Company</dt><dd>Verizon</dd></div><div><dt>Result</dt><dd>46% lower on-field error rate</dd></div><div><dt>Built with</dt><dd>flan-t5-xl, QLoRA, Gemini, GKE</dd></div></dl></header>
 <script src="../assets/kit.js"></script>
 <main class="in">
 <style>
 .score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
 .kp{display:block;padding:14px 0 6px;border-top:1px solid var(--rule)}.kp>span{display:flex;justify-content:space-between;gap:12px}.kp b{font-weight:600}
 .tick{position:relative;display:block;height:16px;font-size:13px;color:var(--soft)}.tick i{position:absolute;transform:translateX(-50%);font-style:normal;white-space:nowrap}.tick i::before{content:"";position:absolute;left:50%;bottom:100%;height:34px;border-left:2px solid var(--ink)}
-.letter{border:1px solid var(--rule);box-shadow:0 1px 0 var(--rule),0 10px 30px rgb(0 0 0/.07);padding:clamp(22px,3vw,40px);font:500 18.5px/1.55 Gabarito,Verdana,sans-serif;min-height:340px}.letter h3{margin-bottom:14px}.letter p+p{margin-top:14px}.letter b{color:var(--a);font-weight:500}
+.letter{border-radius:28px;background:var(--bg);box-shadow:0 1px 0 var(--rule),0 10px 30px rgb(0 0 0/.07);padding:clamp(22px,3vw,40px);font:500 18.5px/1.55 Geist,system-ui,sans-serif;min-height:340px}.letter h3{margin-bottom:14px}.letter p+p{margin-top:14px}.letter b{color:var(--a);font-weight:500}
 .gantt{display:grid;gap:22px}.gantt .r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}.gantt .t{position:relative;height:46px;background:var(--wash)}.gantt .t i{position:absolute;top:0;bottom:0;display:flex}.gantt .t u{background:repeating-linear-gradient(135deg,var(--soft) 0 1px,transparent 1px 5px);border:1px solid var(--soft)}.gantt .t s{background:var(--a);flex:1;border-right:2px solid var(--wash)}
-.lora{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}.lora svg{display:block;width:100%;max-width:440px;height:auto}.lora text{font:14px Inter,sans-serif;fill:var(--ink)}.big{font:500 clamp(40px,5vw,60px)/1 Gabarito,Verdana,sans-serif;color:var(--a)}
+.lora{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}.lora svg{display:block;width:100%;max-width:440px;height:auto}.lora text{font:14px Geist,sans-serif;fill:var(--ink)}.big{font:500 clamp(40px,5vw,60px)/1 Geist,system-ui,sans-serif;color:var(--a)}
 @media(max-width:800px){.score,.lora{grid-template-columns:minmax(0,1fr);gap:28px}.gantt .r{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>
+<section class="sec"><div class="head"><h2>Architecture</h2><p>The top row serves a review. The bottom row trains and tests the model behind it. Select a component for its role.</p></div><figure id="sys"></figure></section>
 <section class="sec"><div class="head"><h2>From numbers to advice someone can use</h2><p>Set a technician's results. The model's job is to turn the gaps into a short review with one concrete action for each, largest gap first.</p></div>
 <figure><div class="score"><div id="kp"></div><div class="letter" id="letter" aria-live="polite"></div></div><figcaption>Figure 1. Measures, targets and wording are invented for this page. The review here is assembled from templates and no model is running.</figcaption></figure></section>
 <section class="sec"><div class="head"><h2>Teaching a large model with a small adapter</h2><p>QLoRA freezes the original weights and stores them in 4-bit form. Training only changes two thin matrices beside each chosen layer. The rank sets how thin.</p></div>
@@ -34,7 +33,7 @@
 <figcaption>Figure 2. One 2048 × 2048 layer and its adapter, drawn to scale. Rank and target layers are assumptions for the arithmetic, which uses flan-t5-xl's published dimensions. Totals assume the query and value layers of all 72 attention blocks.</figcaption></figure></section>
 <section class="sec"><div class="head"><h2>Keeping the GPU busy</h2><p>Every run on a GPU has a fixed start-up cost. An async queue collects requests for a moment, so a micro-batch can share that cost.</p></div>
 <figure><div class="ctl" id="c2"></div><div class="gantt" id="g"></div><figcaption>Figure 3. Twelve waiting requests on one GPU. Hatched is fixed cost and solid is work. Timings are examples: 80 ms per run plus 12 ms per request.</figcaption></figure></section>
-<section class="sec"><div class="head"><h2>Architecture</h2><p>The top row serves a review. The bottom row trains and tests the model behind it. Select a component for its role.</p></div><figure id="sys"></figure></section>
+
 <section class="sec"><div class="head"><h2>What I built</h2><ul class="did"><li>Fine-tuned flan-t5-xl with QLoRA on synthetic data generated with Gemini, to give field technicians personalized coaching actions and performance reviews.</li><li>Reduced on-field technician error rate by 46%, directly improving first-visit resolution quality.</li><li>Built an evaluation framework with ROUGE, recall@K, A/B testing and error analysis to improve output quality and track model versions.</li><li>Deployed a high-throughput GPU inference service on GKE with dedicated node pools, async queuing and micro-batching to control GPU cost and latency.</li></ul></div></section>
 <script>
 {
@@ -53,6 +52,7 @@ system('#sys',{w:1100,h:300,groups:[[0,0,1100,125,'Serving on GKE'],[0,165,1100,
 </script>
 
 </main>
-<footer class="next in"><a href="convoiq.html"><span>Next project</span><span class="serif">ConvoIQ</span></a></footer>
+<footer><a class="next panel" href="convoiq.html"><canvas data-silk="convoiq" aria-hidden="true"></canvas><span>Next project</span><span class="serif">ConvoIQ</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a></footer>
+<script src="../assets/silk.js"></script>
 </body>
 </html>

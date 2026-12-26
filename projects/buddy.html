@@ -4,18 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>buddy_msg case study</title>
-<meta name="claude:search" content="Case study of buddy_msg. Real-time messaging for friends, built to practise system design. Has a clickable architecture diagram, an interactive figure and notes on the design decisions, in an editorial layout.">
+<meta name="claude:search" content="Case study of buddy_msg. Real-time messaging for friends, built to practise system design. Has a clickable architecture diagram, an interactive figure and notes on the design decisions, under flowing silk artwork.">
 <meta name="description" content="Real-time messaging for friends, built to practise system design.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-p="buddy">
-<header class="cover"><div class="in">
-<nav aria-label="Site"><a href="../index.html">Abhinay Reddy</a><a href="../index.html#work">Experience</a><a href="../index.html#contact">Contact</a></nav>
-<div class="top"><div><h1>buddy_msg</h1><p class="lede">Real-time messaging for friends, built to practise system design.</p></div><div data-art="buddy"></div></div>
-<dl class="facts"><div><dt>Type</dt><dd>Open source</dd></div><div><dt>Features</dt><dd>Typing, read receipts, presence</dd></div><div><dt>Built with</dt><dd>Express, Socket.IO, SQLite, JWT</dd></div><div><dt>Code</dt><dd><a href="https://github.com/Abhi3207/buddy_msg">github.com/Abhi3207/buddy_msg</a></dd></div></dl>
-</div></header>
-<script src="../assets/art.js"></script>
+<nav class="dock" aria-label="Site"><a href="../index.html">Home</a><a href="../index.html#work">Work</a><a href="../index.html#code">Open source</a><a href="../index.html#contact">Contact</a></nav>
+<header class="cover panel"><canvas data-silk="buddy" aria-hidden="true"></canvas>
+<h1>buddy_msg</h1><p class="lede">Real-time messaging for friends, built to practise system design.</p>
+<dl class="facts"><div><dt>Type</dt><dd>Open source</dd></div><div><dt>Features</dt><dd>Typing, read receipts, presence</dd></div><div><dt>Built with</dt><dd>Express, Socket.IO, SQLite, JWT</dd></div><div><dt>Code</dt><dd><a href="https://github.com/Abhi3207/buddy_msg">github.com/Abhi3207/buddy_msg</a></dd></div></dl></header>
 <script src="../assets/kit.js"></script>
 <main class="in">
 <style>
@@ -28,10 +26,11 @@
 @media(max-width:960px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.srvb{grid-column:1/-1;order:3}}
 @media(max-width:520px){.stage{gap:12px}.ph{height:380px;border-width:6px;border-radius:26px}.ph form{padding:6px}}
 </style>
+<section class="sec"><div class="head"><h2>Architecture</h2><p>Select a component to see its role.</p></div><figure id="sys"></figure></section>
 <section class="sec"><div class="head"><h2>Press send</h2><p>Write a message and send it. The timeline shows what the server does before it reaches Sana. Then use up the rate limit, or make delivery fail.</p></div>
 <figure><div class="ctl" id="c"></div><div class="stage"><div class="ph"><header><b>Weekend plans</b><span class="small">You</span></header><div class="m" id="ma"></div><form id="f"><input type="text" id="msg" value="Dinner at 8?" maxlength="80" autocomplete="off" aria-label="Message"><button aria-label="Send"><svg viewBox="0 0 16 16"><path d="M1 1l14 7-14 7 3-7z"/></svg></button></form></div><div class="srvb"><ul class="srv" id="ev" aria-live="polite"></ul></div><div class="ph"><header><b>Weekend plans</b><span class="small">Sana</span></header><div class="m" id="mb"></div></div></div>
 <figcaption>The limits, retry count, waits and event names are the repository defaults. People and messages are made up, playback of the waits is shortened, and the shared chat name is only for this page.</figcaption></figure></section>
-<section class="sec"><div class="head"><h2>Architecture</h2><p>Select a component to see its role.</p></div><figure id="sys"></figure></section>
+
 <section class="sec"><div class="head"><h2>Design decisions</h2><p>A chat message looks instant. These choices keep it that way when something behind it goes wrong.</p></div>
 <div class="notes"><div><h3>Cheapest check first</h3><p>The rate limiter runs before authentication. Each client has 100 tokens that refill every minute. Beyond that, nothing else does any work.</p></div><div><h3>Save, then deliver</h3><p>The message is written to the database before it joins the queue. The sender does not wait for delivery, and a failed delivery cannot lose a saved message.</p></div><div><h3>Give up gracefully</h3><p>Retries wait 1 second, then 2. After three failures the message moves to a dead-letter queue, where it can be replayed once the fault is fixed.</p></div></div></section>
 <script>
@@ -52,6 +51,7 @@ system('#sys',{w:1100,h:270,nodes:{cl:[100,50,'Client','web app','Sends messages
 </script>
 
 </main>
-<footer class="next in"><a href="octagon.html"><span>Next project</span><span class="serif">Octagon</span></a></footer>
+<footer><a class="next panel" href="octagon.html"><canvas data-silk="octagon" aria-hidden="true"></canvas><span>Next project</span><span class="serif">Octagon</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a></footer>
+<script src="../assets/silk.js"></script>
 </body>
 </html>

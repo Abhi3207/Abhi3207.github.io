@@ -1,10 +1,10 @@
 <style>
 .feeds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.feeds canvas{display:block;width:100%;aspect-ratio:16/10;background:#0b0c0f;border-radius:3px}
-.feeds .cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-top:10px}.feeds .cap b{font:500 34px/1.1 Gabarito,Verdana,sans-serif}.feeds .cap span{font-size:15px;color:var(--soft)}
-.real{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);margin-top:18px;padding-top:14px}.real b{font:500 34px/1.1 Gabarito,Verdana,sans-serif;margin-right:10px}
+.feeds .cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-top:10px}.feeds .cap b{font:500 34px/1.1 Geist,system-ui,sans-serif}.feeds .cap span{font-size:15px;color:var(--soft)}
+.real{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);margin-top:18px;padding-top:14px}.real b{font:500 34px/1.1 Geist,system-ui,sans-serif;margin-right:10px}
 .iou{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}.iou .m{table-layout:fixed;border-collapse:separate;border-spacing:3px}.iou .m td{height:48px;text-align:center;border:0;padding:0;vertical-align:middle;font-size:15px}.iou .m td.w{outline:2.5px solid var(--ink)}.iou .m th{border:0;padding:2px 0;vertical-align:middle}
 .iou .t td:last-child{font-weight:600}
-.num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.num b{display:block;font:500 clamp(32px,4.6vw,56px)/1.1 Gabarito,Verdana,sans-serif}.num>div{border-top:1px solid var(--ink);padding-top:12px}
+.num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.num b{display:block;font:500 clamp(32px,4.6vw,56px)/1.1 Geist,system-ui,sans-serif}.num>div{border-top:1px solid var(--ink);padding-top:12px}
 @media(max-width:760px){.feeds,.iou,.num{grid-template-columns:minmax(0,1fr)}.iou{gap:20px}}
 </style>
 <section class="sec"><div class="head"><h2>The same shoppers, seen by two cameras</h2><p>Both views follow the same people through the same store. Only the frame rate differs. When frames are too far apart, a fast walker loses their ID and is counted again.</p></div>
@@ -28,7 +28,7 @@ const paint=()=>{cams.forEach(k=>{const x=k.c.getContext('2d'),s=k.c.width/W;x.s
  [90,230,370,510].forEach(a=>[80,238].forEach(b=>{x.fillStyle='#22252c';x.fillRect(a-35,b,90,82);x.fillStyle='#2e323b';x.fillRect(a-35,b,90,5);x.fillStyle='#181a20';for(let i=1;i<4;i++)x.fillRect(a-35,b+i*21,90,2)}));
  k.t.forEach(t=>{const h=hue[t.id%5];x.strokeStyle=h;x.globalAlpha=.55;x.lineWidth=2.5;x.beginPath();t.tr.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.stroke();x.globalAlpha=1});
  people.forEach(p=>{x.fillStyle='#8d93a1';x.beginPath();x.ellipse(p.x,p.y,6.5,12,0,0,7);x.fill();x.fillStyle='#f1f1f3';x.beginPath();x.arc(p.x,p.y,6,0,7);x.fill()});
- x.font='600 15px Inter,sans-serif';x.lineWidth=2;k.t.forEach(t=>{x.strokeStyle=x.fillStyle=hue[t.id%5];x.strokeRect(t.x-15,t.y-19,30,38);x.fillText(t.id,t.x-14,t.y-24)});k.n.textContent=k.ids});$('#nr').textContent=real};
+ x.font='600 15px Geist,sans-serif';x.lineWidth=2;k.t.forEach(t=>{x.strokeStyle=x.fillStyle=hue[t.id%5];x.strokeRect(t.x-15,t.y-19,30,38);x.fillText(t.id,t.x-14,t.y-24)});k.n.textContent=k.ids});$('#nr').textContent=real};
 const ahead=s=>{for(let i=0;i<s*120;i++)tick(1/120)},start=()=>{reset();ahead(calm?20:5);paint()};
 const set=S=>{cams[0].fps=S.fps;$('#la').textContent=S.fps+' frames a second';start()};
 const size=()=>{cams.forEach(k=>{k.c.width=Math.max(320,k.c.clientWidth*Math.min(2,devicePixelRatio||1));k.c.height=k.c.width*H/W});if(people)paint()};size();

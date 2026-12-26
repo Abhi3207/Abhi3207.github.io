@@ -4,18 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Customer Advocate Agent case study</title>
-<meta name="claude:search" content="Case study of Customer Advocate Agent. An agent system that notices trouble and steps in before the customer has to call. Has a clickable architecture diagram, an interactive figure and notes on the design decisions, in an editorial layout.">
+<meta name="claude:search" content="Case study of Customer Advocate Agent. An agent system that notices trouble and steps in before the customer has to call. Has a clickable architecture diagram, an interactive figure and notes on the design decisions, under flowing silk artwork.">
 <meta name="description" content="An agent system that notices trouble and steps in before the customer has to call.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-p="advocate">
-<header class="cover"><div class="in">
-<nav aria-label="Site"><a href="../index.html">Abhinay Reddy</a><a href="../index.html#work">Experience</a><a href="../index.html#contact">Contact</a></nav>
-<div class="top"><div><h1>Customer Advocate Agent</h1><p class="lede">An agent system that notices trouble and steps in before the customer has to call.</p></div><div data-art="advocate"></div></div>
-<dl class="facts"><div><dt>Company</dt><dd>Verizon</dd></div><div><dt>Aim</dt><dd>Better experience, fewer inbound calls</dd></div><div><dt>Built with</dt><dd>MCP, RAG, Milvus, MMR re-ranking</dd></div></dl>
-</div></header>
-<script src="../assets/art.js"></script>
+<nav class="dock" aria-label="Site"><a href="../index.html">Home</a><a href="../index.html#work">Work</a><a href="../index.html#code">Open source</a><a href="../index.html#contact">Contact</a></nav>
+<header class="cover panel"><canvas data-silk="advocate" aria-hidden="true"></canvas>
+<h1>Customer Advocate Agent</h1><p class="lede">An agent system that notices trouble and steps in before the customer has to call.</p>
+<dl class="facts"><div><dt>Company</dt><dd>Verizon</dd></div><div><dt>Aim</dt><dd>Better experience, fewer inbound calls</dd></div><div><dt>Built with</dt><dd>MCP, RAG, Milvus, MMR re-ranking</dd></div></dl></header>
 <script src="../assets/kit.js"></script>
 <main class="in">
 <style>
@@ -25,16 +23,17 @@
 .sp:hover{background:var(--wash)}.sp[aria-pressed=true]{background:color-mix(in srgb,var(--a) 12%,var(--bg));font-weight:600}
 .sp>span:first-child{padding:4px 8px 4px calc(8px + var(--d)*18px);line-height:1.25}
 .lane{position:relative;height:44px;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 25%)}
-.lane i{position:absolute;top:13px;height:18px;left:var(--l);width:var(--w);background:var(--a);opacity:calc(1 - var(--d)*.28);min-width:3px}.lane i.bad{background:repeating-linear-gradient(135deg,var(--a) 0 4px,transparent 4px 8px);border:1.5px solid var(--a)}
+.lane i{position:absolute;border-radius:9px;top:13px;height:18px;left:var(--l);width:var(--w);background:var(--a);opacity:calc(1 - var(--d)*.28);min-width:3px}.lane i.bad{background:repeating-linear-gradient(135deg,var(--a) 0 4px,transparent 4px 8px);border:1.5px solid var(--a)}
 .det{min-height:230px}.det h3{margin-bottom:10px}.det p{margin-bottom:12px}
-.mmr{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}.mmr svg{display:block;width:100%;height:auto}.mmr text{font:13.5px Inter,sans-serif;fill:var(--soft)}.mmr text.k{fill:var(--ink);font-weight:600}
-.mmr li{border-top:1px solid var(--rule);padding:12px 0;display:flex;gap:14px}.mmr li b{font:500 24px/1 Gabarito,Verdana,sans-serif;color:var(--a);width:20px}
+.mmr{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}.mmr svg{display:block;width:100%;height:auto}.mmr text{font:13.5px Geist,sans-serif;fill:var(--soft)}.mmr text.k{fill:var(--ink);font-weight:600}
+.mmr li{border-top:1px solid var(--rule);padding:12px 0;display:flex;gap:14px}.mmr li b{font:500 24px/1 Geist,system-ui,sans-serif;color:var(--a);width:20px}
 @media(max-width:900px){.trace,.mmr{grid-template-columns:minmax(0,1fr)}.trace>div:last-child{border-left:0;padding-left:0}.sp{grid-template-columns:150px minmax(0,1fr)}.sp>span:first-child{padding-left:calc(4px + var(--d)*10px)}}
 </style>
+<section class="sec"><div class="head"><h2>Architecture</h2><p>Two flows meet at the domain agents. One reacts to a customer now, the other learns from past calls. Select a component for its role.</p></div><figure id="sys"></figure></section>
 <section class="sec"><div class="head"><h2>Read a run like an engineer would</h2><p>This is one intervention as a trace. Time runs left to right and each bar is a step. Select one to see what went in and what came out, then make the lookup tools fail.</p></div>
 <figure><div class="ctl" id="c"></div><div class="trace"><div id="sp"></div><div class="det" id="det" aria-live="polite"></div></div>
 <figcaption>A simplified view based on my resume. The domains, tools, customers and timings are invented. Nothing here is Verizon data.</figcaption></figure></section>
-<section class="sec"><div class="head"><h2>Architecture</h2><p>Two flows meet at the domain agents. One reacts to a customer now, the other learns from past calls. Select a component for its role.</p></div><figure id="sys"></figure></section>
+
 <section class="sec"><div class="head"><h2>Why the closest match is not enough</h2><p>The agent looks up insights from past calls. Ranked by similarity alone, the top results tend to repeat each other. MMR takes points away from anything too close to what is already chosen.</p></div>
 <figure><div class="ctl" id="c2"></div><div class="mmr"><svg id="plot" viewBox="0 0 640 400" role="img" aria-label="Insights plotted by relevance and by similarity to the first pick"></svg><ul id="picks"></ul></div>
 <figcaption>Eight invented insights for the billing signal. The re-ranking is computed live in your browser.</figcaption></figure></section>
@@ -69,6 +68,7 @@ system('#sys',{w:1000,h:360,nodes:{sig:[100,150,'Customer signal','before a call
 </script>
 
 </main>
-<footer class="next in"><a href="coach.html"><span>Next project</span><span class="serif">Smart AI Coach</span></a></footer>
+<footer><a class="next panel" href="coach.html"><canvas data-silk="coach" aria-hidden="true"></canvas><span>Next project</span><span class="serif">Smart AI Coach</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a></footer>
+<script src="../assets/silk.js"></script>
 </body>
 </html>

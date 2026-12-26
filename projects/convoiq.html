@@ -4,18 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ConvoIQ case study</title>
-<meta name="claude:search" content="Case study of ConvoIQ. More than 150,000 customer calls, processed and enriched every day inside a four-hour window. Has a clickable architecture diagram, an interactive figure and notes on the design decisions, in an editorial layout.">
+<meta name="claude:search" content="Case study of ConvoIQ. More than 150,000 customer calls, processed and enriched every day inside a four-hour window. Has a clickable architecture diagram, an interactive figure and notes on the design decisions, under flowing silk artwork.">
 <meta name="description" content="More than 150,000 customer calls, processed and enriched every day inside a four-hour window.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-p="convoiq">
-<header class="cover"><div class="in">
-<nav aria-label="Site"><a href="../index.html">Abhinay Reddy</a><a href="../index.html#work">Experience</a><a href="../index.html#contact">Contact</a></nav>
-<div class="top"><div><h1>ConvoIQ</h1><p class="lede">More than 150,000 customer calls, processed and enriched every day inside a four-hour window.</p></div><div data-art="convoiq"></div></div>
-<dl class="facts"><div><dt>Company</dt><dd>Verizon</dd></div><div><dt>Scale</dt><dd>150,000+ calls a day</dd></div><div><dt>Built with</dt><dd>Custom SLMs, Gemini, a semantic layer</dd></div></dl>
-</div></header>
-<script src="../assets/art.js"></script>
+<nav class="dock" aria-label="Site"><a href="../index.html">Home</a><a href="../index.html#work">Work</a><a href="../index.html#code">Open source</a><a href="../index.html#contact">Contact</a></nav>
+<header class="cover panel"><canvas data-silk="convoiq" aria-hidden="true"></canvas>
+<h1>ConvoIQ</h1><p class="lede">More than 150,000 customer calls, processed and enriched every day inside a four-hour window.</p>
+<dl class="facts"><div><dt>Company</dt><dd>Verizon</dd></div><div><dt>Scale</dt><dd>150,000+ calls a day</dd></div><div><dt>Built with</dt><dd>Custom SLMs, Gemini, a semantic layer</dd></div></dl></header>
 <script src="../assets/kit.js"></script>
 <main class="in">
 <style>
@@ -23,15 +21,16 @@
 .axis p{position:absolute;top:10px;font-size:14.5px;font-weight:600;max-width:46%}.axis .d{position:absolute;display:flex;align-items:center;gap:8px;font-size:14.5px;line-height:1.2;white-space:nowrap;transform:translateX(-7px)}.axis .d.l{flex-direction:row-reverse;transform:translateX(calc(-100% + 7px))}
 .axis .d i{width:14px;height:14px;border-radius:50%;border:2px solid var(--a);flex:none;background:var(--bg)}.axis .d.big i{background:var(--a)}
 #cut{margin-top:-22px;position:relative;z-index:1}.ends{display:flex;justify-content:space-between}
-.tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}.tot>div{border-top:1px solid var(--ink);padding-top:12px}.tot b{display:block;font:500 clamp(30px,4vw,46px)/1.1 Gabarito,Verdana,sans-serif;color:var(--a)}
+.tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}.tot>div{border-top:1px solid var(--ink);padding-top:12px}.tot b{display:block;font:500 clamp(30px,4vw,46px)/1.1 Geist,system-ui,sans-serif;color:var(--a)}
 .tot table{margin-top:10px;font-size:14.5px}
 @media(max-width:760px){.axis{height:auto;border:0}.axis .zone,.axis p{display:none}.axis .d,.axis .d.l{position:static;transform:none;flex-direction:row;white-space:normal;padding:9px 0;border-top:1px solid var(--rule)}.axis .d::after{content:attr(data-to);margin-left:auto;color:var(--soft)}#cut{margin-top:8px}.tot{grid-template-columns:minmax(0,1fr);gap:20px}}
 </style>
+<section class="sec"><div class="head"><h2>Architecture</h2><p>Select a component to see its role.</p></div><figure id="sys"></figure></section>
 <section class="sec"><div class="head"><h2>Which calls deserve the big model?</h2><p>A small model reads every call and says how sure it is. Drag the line: everything to its left gets a second look from Gemini. Too far either way, and you lose on quality or on cost.</p></div>
 <figure><div class="axis" id="axis"></div><label for="cut"><span hidden>Confidence needed</span><input type="range" id="cut" min="0" max="1" step="0.05" value="0.75" aria-label="Confidence needed to accept the small model's label"></label><div class="ends small"><span>0% sure</span><span id="at" aria-live="polite" style="color:var(--ink);font-weight:600"></span><span>100% sure</span></div>
 <div class="tot" id="tot"></div>
 <figcaption style="margin-top:24px">A simplified view based on my resume, which describes combining small models, Gemini and a semantic layer. The rule for choosing between them, the eight sample calls, the speeds and the prices are invented for this page. Shares are scaled to 150,000 calls.</figcaption></figure></section>
-<section class="sec"><div class="head"><h2>Architecture</h2><p>Select a component to see its role.</p></div><figure id="sys"></figure></section>
+
 <section class="sec"><div class="head"><h2>What I built</h2><ul class="did"><li>Built and optimized the production pipeline that processes 150,000+ daily customer calls and enriches them with insights for customers and agents.</li><li>Combined custom SLMs, Gemini inference and a semantic layer to balance quality, latency and cost.</li><li>Developed LLM pipelines for multiple customer use cases, from testing and optimization to integration with existing microservices.</li><li>Built reusable, model-agnostic pipeline components that shorten onboarding for new use cases.</li></ul></div>
 <div class="notes"><div><h3>The window is a hard limit</h3><p>All of a day's calls have to finish inside four hours. The mix of models has to fit that limit as well as the budget.</p></div><div><h3>Agree on the words</h3><p>A semantic layer gives each label one shared definition. A new use case does not have to decide again what a repeat contact is.</p></div><div><h3>Swap the model, keep the pipeline</h3><p>Components do not depend on a particular model, so a better one can take its place without a rebuild.</p></div></div></section>
 <script>
@@ -50,6 +49,7 @@ system('#sys',{w:1100,h:215,nodes:{calls:[100,170,'Daily calls','150,000+','Ever
 </script>
 
 </main>
-<footer class="next in"><a href="retail.html"><span>Next project</span><span class="serif">Retail Store Visit Count</span></a></footer>
+<footer><a class="next panel" href="retail.html"><canvas data-silk="retail" aria-hidden="true"></canvas><span>Next project</span><span class="serif">Retail Store Visit Count</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a></footer>
+<script src="../assets/silk.js"></script>
 </body>
 </html>

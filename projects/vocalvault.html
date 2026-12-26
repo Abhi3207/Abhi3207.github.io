@@ -4,31 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VocalVault case study</title>
-<meta name="claude:search" content="Case study of VocalVault. Search a library of recordings with a sound. There is no speech-to-text anywhere in the pipeline. Has a clickable architecture diagram, an interactive figure and notes on the design decisions, in an editorial layout.">
+<meta name="claude:search" content="Case study of VocalVault. Search a library of recordings with a sound. There is no speech-to-text anywhere in the pipeline. Has a clickable architecture diagram, an interactive figure and notes on the design decisions, under flowing silk artwork.">
 <meta name="description" content="Search a library of recordings with a sound. There is no speech-to-text anywhere in the pipeline.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-p="vocalvault">
-<header class="cover"><div class="in">
-<nav aria-label="Site"><a href="../index.html">Abhinay Reddy</a><a href="../index.html#work">Experience</a><a href="../index.html#contact">Contact</a></nav>
-<div class="top"><div><h1>VocalVault</h1><p class="lede">Search a library of recordings with a sound. There is no speech-to-text anywhere in the pipeline.</p></div><div data-art="vocalvault"></div></div>
-<dl class="facts"><div><dt>Type</dt><dd>Open source</dd></div><div><dt>Query with</dt><dd>A recording or a description</dd></div><div><dt>Built with</dt><dd>CLAP, ChromaDB, Python</dd></div><div><dt>Code</dt><dd><a href="https://github.com/Abhi3207/VocalVault">github.com/Abhi3207/VocalVault</a></dd></div></dl>
-</div></header>
-<script src="../assets/art.js"></script>
+<nav class="dock" aria-label="Site"><a href="../index.html">Home</a><a href="../index.html#work">Work</a><a href="../index.html#code">Open source</a><a href="../index.html#contact">Contact</a></nav>
+<header class="cover panel"><canvas data-silk="vocalvault" aria-hidden="true"></canvas>
+<h1>VocalVault</h1><p class="lede">Search a library of recordings with a sound. There is no speech-to-text anywhere in the pipeline.</p>
+<dl class="facts"><div><dt>Type</dt><dd>Open source</dd></div><div><dt>Query with</dt><dd>A recording or a description</dd></div><div><dt>Built with</dt><dd>CLAP, ChromaDB, Python</dd></div><div><dt>Code</dt><dd><a href="https://github.com/Abhi3207/VocalVault">github.com/Abhi3207/VocalVault</a></dd></div></dl></header>
 <script src="../assets/kit.js"></script>
 <main class="in">
 <style>
 .trk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--rule);align-items:center}.trk>div:first-child{font-size:15px;line-height:1.35}.trk b{font-weight:600}
 .lane{position:relative;height:104px;background:#0e0f12}.lane svg{position:absolute;left:0;top:0;height:72px}.lane .ck{position:absolute;height:11px;background:var(--a);border-radius:1px}.lane .hit{position:absolute;top:0;height:72px;background:color-mix(in srgb,var(--a) 26%,transparent);border-inline:2px solid var(--a)}
 .time{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;font-size:13px;color:var(--soft)}.time div{display:flex;justify-content:space-between}
-.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:20px}.res button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;text-align:left;border:1px solid var(--rule);border-radius:4px;background:none;padding:14px;line-height:1.35}.res button:hover{border-color:var(--a)}.res i{width:44px;height:44px;border-radius:50%;background:var(--a);display:grid;place-items:center}.res svg{width:16px;fill:#15171b}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:20px}.res button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;text-align:left;border:1px solid var(--rule);border-radius:24px;background:none;padding:14px;line-height:1.35}.res button:hover{border-color:var(--a)}.res i{width:44px;height:44px;border-radius:50%;background:var(--a);display:grid;place-items:center}.res svg{width:16px;fill:#15171b}
 @media(max-width:700px){.trk,.time{grid-template-columns:minmax(0,1fr);gap:6px}.time>span{display:none}}
 </style>
+<section class="sec"><div class="head"><h2>Architecture</h2><p>Recordings and queries go through the same encoder, so they can be compared directly. Select a component for its role.</p></div><figure id="sys"></figure></section>
 <section class="sec"><div class="head"><h2>Find a sound with a sound</h2><p>Choose what to search for. Bars under each recording show its overlapping chunks, and a brighter bar is a closer match. Neighbouring matches are merged into one clip that you can play.</p></div>
 <figure><div class="night"><div class="ctl" id="c"></div><div class="time"><span></span><div><span>0 s</span><span>10</span><span>20</span><span>30</span><span>40 s</span></div></div><div id="tr"></div><div class="res" id="res"></div></div>
 <figcaption>The chunking, distance filter and merge rules match the repository. Your browser is not running CLAP: an 8-number frequency fingerprint stands in for its 512 numbers. Recordings are examples, and the sound you hear is synthesized.</figcaption></figure></section>
-<section class="sec"><div class="head"><h2>Architecture</h2><p>Recordings and queries go through the same encoder, so they can be compared directly. Select a component for its role.</p></div><figure id="sys"></figure></section>
+
 <section class="sec"><div class="head"><h2>Design decisions</h2><p>Most audio search turns speech into text first. That loses birdsong, music and tone of voice, so VocalVault compares the sound itself.</p></div>
 <div class="notes"><div><h3>Chunks overlap</h3><p>A recording is cut into 10-second pieces that share an edge. A sound that falls on a boundary still appears whole in at least one of them.</p></div><div><h3>Look wide, then filter</h3><p>The store returns three times as many chunks as requested. A distance limit then removes weak matches, so a poor result is not returned just to fill a slot.</p></div><div><h3>Merge the neighbours</h3><p>Overlapping chunks would return the same moment twice. Chunks from one file within two seconds of each other become a single clip.</p></div></div></section>
 <script>
@@ -59,6 +58,7 @@ system('#sys',{w:1000,h:270,nodes:{f:[100,50,'Recordings','the library','Audio f
 </script>
 
 </main>
-<footer class="next in"><a href="hr.html"><span>Next project</span><span class="serif">HR-automation</span></a></footer>
+<footer><a class="next panel" href="hr.html"><canvas data-silk="hr" aria-hidden="true"></canvas><span>Next project</span><span class="serif">HR-automation</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a></footer>
+<script src="../assets/silk.js"></script>
 </body>
 </html>

@@ -4,18 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HR-automation case study</title>
-<meta name="claude:search" content="Case study of HR-automation. A recruitment pipeline from job posting to final selection, run by a supervisor and six worker agents. Has a clickable architecture diagram, an interactive figure and notes on the design decisions, in an editorial layout.">
+<meta name="claude:search" content="Case study of HR-automation. A recruitment pipeline from job posting to final selection, run by a supervisor and six worker agents. Has a clickable architecture diagram, an interactive figure and notes on the design decisions, under flowing silk artwork.">
 <meta name="description" content="A recruitment pipeline from job posting to final selection, run by a supervisor and six worker agents.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-p="hr">
-<header class="cover"><div class="in">
-<nav aria-label="Site"><a href="../index.html">Abhinay Reddy</a><a href="../index.html#work">Experience</a><a href="../index.html#contact">Contact</a></nav>
-<div class="top"><div><h1>HR-automation</h1><p class="lede">A recruitment pipeline from job posting to final selection, run by a supervisor and six worker agents.</p></div><div data-art="hr"></div></div>
-<dl class="facts"><div><dt>Type</dt><dd>Open source</dd></div><div><dt>Agents</dt><dd>Six, plus a supervisor</dd></div><div><dt>Built with</dt><dd>LangGraph, FastAPI, Streamlit</dd></div><div><dt>Code</dt><dd><a href="https://github.com/Abhi3207/HR-automation">github.com/Abhi3207/HR-automation</a></dd></div></dl>
-</div></header>
-<script src="../assets/art.js"></script>
+<nav class="dock" aria-label="Site"><a href="../index.html">Home</a><a href="../index.html#work">Work</a><a href="../index.html#code">Open source</a><a href="../index.html#contact">Contact</a></nav>
+<header class="cover panel"><canvas data-silk="hr" aria-hidden="true"></canvas>
+<h1>HR-automation</h1><p class="lede">A recruitment pipeline from job posting to final selection, run by a supervisor and six worker agents.</p>
+<dl class="facts"><div><dt>Type</dt><dd>Open source</dd></div><div><dt>Agents</dt><dd>Six, plus a supervisor</dd></div><div><dt>Built with</dt><dd>LangGraph, FastAPI, Streamlit</dd></div><div><dt>Code</dt><dd><a href="https://github.com/Abhi3207/HR-automation">github.com/Abhi3207/HR-automation</a></dd></div></dl></header>
 <script src="../assets/kit.js"></script>
 <main class="in">
 <style>
@@ -23,14 +21,15 @@
 .st{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:58px;border-top:1px solid var(--rule)}.st:last-child{border-bottom:1px solid var(--rule)}.st b{font-weight:600}.st .o{width:26px;height:26px;border-radius:50%;background:var(--a);display:grid;place-items:center}.st .o svg{width:14px;stroke:var(--bg);stroke-width:2.6;fill:none}.st.bad .o{background:none;border:2px solid var(--a)}.st.bad .o svg{stroke:var(--a)}
 .tries{display:flex;gap:4px}.tries i{width:26px;height:12px;background:var(--a)}.tries i.x{background:none;border:1.5px solid var(--a)}
 .log{background:var(--wash);padding:18px 20px;max-height:380px;overflow:auto}
-.slope svg{display:block;width:100%;height:auto;min-width:560px}.slope{overflow-x:auto}.slope text{font:14.5px Inter,sans-serif;fill:var(--ink)}.slope .h{fill:var(--soft)}
+.slope svg{display:block;width:100%;height:auto;min-width:560px}.slope{overflow-x:auto}.slope text{font:14.5px Geist,sans-serif;fill:var(--ink)}.slope .h{fill:var(--soft)}
 @media(max-width:860px){.run{grid-template-columns:minmax(0,1fr);gap:24px}}
 </style>
+<section class="sec"><div class="head"><h2>Architecture</h2><p>Agents never call each other. Each updates the shared state and hands control back. Select a component for its role.</p></div><figure id="sys"></figure></section>
 <section class="sec"><div class="head"><h2>What happens when a stage fails</h2><p>Break a stage and choose how many times it fails. The supervisor retries it, and after too many failures it records the problem and moves on.</p></div>
 <figure><div class="ctl" id="c"></div><div class="run"><div id="st"></div><pre class="mono log" id="log" tabindex="0" aria-label="Supervisor log"></pre></div><figcaption>Routing, retry and skip rules follow the repository, including its default of two retries.</figcaption></figure></section>
 <section class="sec"><div class="head"><h2>Who gets the offer?</h2><p>The final score mixes the resume and the interviews. Change the balance and watch the order on the right. If scheduling or feedback failed above, interviews count as zero here.</p></div>
 <figure><div class="ctl" id="c2"></div><div class="slope" id="sl"></div><figcaption>The shortlist threshold of 60 and the weights of 0.3 and 0.7 are the repository defaults. Candidates are made up. In the project a language model makes the decisions, and here the highest score simply gets the offer.</figcaption></figure></section>
-<section class="sec"><div class="head"><h2>Architecture</h2><p>Agents never call each other. Each updates the shared state and hands control back. Select a component for its role.</p></div><figure id="sys"></figure></section>
+
 <section class="sec"><div class="head"><h2>Design decisions</h2><p>The interesting part of an agent pipeline is what it does on a bad day. These choices are about that.</p></div>
 <div class="notes"><div><h3>One place to route</h3><p>Everything returns to the supervisor. Routing, retries and logs live in one place, which makes a run easy to follow.</p></div><div><h3>Skip, but say so</h3><p>A stage that keeps failing goes into <code>failed_stages</code>. The run finishes, and the gap stays visible in the result.</p></div><div><h3>Measure each stage</h3><p>An async FastAPI service records per-stage timing and tool-call metrics, and a Streamlit dashboard shows them.</p></div></div></section>
 <script>
@@ -55,6 +54,7 @@ const X=560;system('#sys',{w:1000,h:420,nh:48,nodes:{dash:[110,45,'Streamlit','d
 </script>
 
 </main>
-<footer class="next in"><a href="ragapi.html"><span>Next project</span><span class="serif">rag-api</span></a></footer>
+<footer><a class="next panel" href="ragapi.html"><canvas data-silk="ragapi" aria-hidden="true"></canvas><span>Next project</span><span class="serif">rag-api</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a></footer>
+<script src="../assets/silk.js"></script>
 </body>
 </html>

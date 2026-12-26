@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>buddy_msg explained</title>
+<meta name="claude:search" content="Interactive architecture explainer for buddy_msg. A chat message passing through rate limits, a database, a retry queue and live rooms. Data flows left to right through columns joined by coloured ribbons. Visitors change the controls, run the flow, open boxes for the maths and follow a guided tour, in the style of a visual model explainer.">
+<meta name="description" content="A chat message passing through rate limits, a database, a retry queue and live rooms.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="explain.css">
+</head>
+<body>
+<header><div><a href="../index.html#buddy">Back to portfolio</a><h1>buddy_msg</h1><span style="font-size:15px;color:var(--soft)">Open source · <a href="https://github.com/Abhi3207/buddy_msg">Code on GitHub</a></span></div><div id="ctl"></div></header>
+<main id="stage" tabindex="-1"><div id="flow"></div></main>
+<aside id="card" aria-label="Guide"><button class="x" type="button" aria-label="Close guide">×</button><h2></h2><p id="say" aria-live="polite">A chat message passing through rate limits, a database, a retry queue and live rooms.</p>
+<div class="foot"><button class="btn alt" id="prev" type="button">Back</button><progress aria-hidden="true"></progress><span id="count"></span><button class="btn" id="next" type="button">Next</button></div><p class="note" id="note"></p></aside>
+<button class="btn" id="open" type="button" hidden>Open guide</button>
+<dialog id="zoom"><div></div><button class="btn" type="button" style="margin-top:12px">Close</button></dialog>
+<script src="explain.js"></script>
+<script src="buddy.js"></script>
+</body>
+</html>

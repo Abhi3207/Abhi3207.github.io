@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ConvoIQ explained</title>
+<meta name="claude:search" content="Interactive architecture explainer for ConvoIQ. Small and large language models sharing 150,000 calls a day. Data flows left to right through columns joined by coloured ribbons. Visitors change the controls, run the flow, open boxes for the maths and follow a guided tour, in the style of a visual model explainer.">
+<meta name="description" content="Small and large language models sharing 150,000 calls a day.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="explain.css">
+</head>
+<body>
+<header><div><a href="../index.html#convoiq">Back to portfolio</a><h1>ConvoIQ</h1><span style="font-size:15px;color:var(--soft)">Verizon</span></div><div id="ctl"></div></header>
+<main id="stage" tabindex="-1"><div id="flow"></div></main>
+<aside id="card" aria-label="Guide"><button class="x" type="button" aria-label="Close guide">×</button><h2></h2><p id="say" aria-live="polite">Small and large language models sharing 150,000 calls a day.</p>
+<div class="foot"><button class="btn alt" id="prev" type="button">Back</button><progress aria-hidden="true"></progress><span id="count"></span><button class="btn" id="next" type="button">Next</button></div><p class="note" id="note"></p></aside>
+<button class="btn" id="open" type="button" hidden>Open guide</button>
+<dialog id="zoom"><div></div><button class="btn" type="button" style="margin-top:12px">Close</button></dialog>
+<script src="explain.js"></script>
+<script src="convoiq.js"></script>
+</body>
+</html>

@@ -3,20 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>buddy_msg explained</title>
-<meta name="claude:search" content="Interactive architecture explainer for buddy_msg. A chat message passing through rate limits, a database, a retry queue and live rooms. Data flows left to right through columns joined by coloured ribbons. Visitors change the controls, run the flow, open boxes for the maths and follow a guided tour, in the style of a visual model explainer.">
-<meta name="description" content="A chat message passing through rate limits, a database, a retry queue and live rooms.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
-<link rel="stylesheet" href="explain.css">
+<title>buddy_msg case study</title>
+<meta name="claude:search" content="Case study of buddy_msg. Real-time messaging for friends, built to practise system design. Has a clickable architecture diagram, an interactive figure and notes on the design decisions, in an editorial layout.">
+<meta name="description" content="Real-time messaging for friends, built to practise system design.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
 </head>
-<body>
-<header><div><a href="../index.html#buddy">Back to portfolio</a><h1>buddy_msg</h1><span style="font-size:15px;color:var(--soft)">Open source · <a href="https://github.com/Abhi3207/buddy_msg">Code on GitHub</a></span></div><div id="ctl"></div></header>
-<main id="stage" tabindex="-1"><div id="flow"></div></main>
-<aside id="card" aria-label="Guide"><button class="x" type="button" aria-label="Close guide">×</button><h2></h2><p id="say" aria-live="polite">A chat message passing through rate limits, a database, a retry queue and live rooms.</p>
-<div class="foot"><button class="btn alt" id="prev" type="button">Back</button><progress aria-hidden="true"></progress><span id="count"></span><button class="btn" id="next" type="button">Next</button></div><p class="note" id="note"></p></aside>
-<button class="btn" id="open" type="button" hidden>Open guide</button>
-<dialog id="zoom"><div></div><button class="btn" type="button" style="margin-top:12px">Close</button></dialog>
-<script src="explain.js"></script>
-<script src="buddy.js"></script>
+<body data-p="buddy">
+<header class="cover"><div class="in">
+<nav aria-label="Site"><a href="../index.html">Abhinay Reddy</a><a href="../index.html#work">Experience</a><a href="../index.html#contact">Contact</a></nav>
+<div class="top"><div><h1>buddy_msg</h1><p class="lede">Real-time messaging for friends, built to practise system design.</p></div><div data-art="buddy"></div></div>
+<dl class="facts"><div><dt>Type</dt><dd>Open source</dd></div><div><dt>Features</dt><dd>Typing, read receipts, presence</dd></div><div><dt>Built with</dt><dd>Express, Socket.IO, SQLite, JWT</dd></div><div><dt>Code</dt><dd><a href="https://github.com/Abhi3207/buddy_msg">github.com/Abhi3207/buddy_msg</a></dd></div></dl>
+</div></header>
+<script src="../assets/art.js"></script>
+<script src="../assets/kit.js"></script>
+<main class="in">
+<style>
+.stage{display:grid;grid-template-columns:250px minmax(0,1fr) 250px;gap:36px;align-items:start}
+.ph{border:9px solid #1b1c20;border-radius:34px;background:var(--bg);height:460px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 14px 34px rgb(0 0 0/.16);outline:1px solid var(--rule)}
+.ph header{padding:16px 16px 10px;border-bottom:1px solid var(--rule);line-height:1.25}.ph header b{font-weight:600;display:block}.ph .m{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;overflow:hidden}
+.ph .b{max-width:85%;padding:8px 12px;border-radius:16px 16px 16px 4px;background:var(--wash);font-size:15px;line-height:1.35;overflow-wrap:anywhere;align-self:flex-start}.ph .b.me{align-self:flex-end;background:var(--a);color:var(--bg);border-radius:16px 16px 4px 16px}.ph .t{align-self:flex-end;font-size:13px;color:var(--soft)}
+.ph form{display:flex;gap:6px;padding:10px;border-top:1px solid var(--rule)}.ph input{border-radius:22px}.ph form button{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--a);display:grid;place-items:center}.ph form svg{width:18px;fill:var(--bg)}
+.srv li{display:grid;grid-template-columns:64px 14px minmax(0,1fr);gap:12px;padding-bottom:16px;position:relative;transition:opacity .3s}.srv li.w{opacity:.22}.srv time{font-size:14px;color:var(--soft);text-align:right;font-variant-numeric:tabular-nums;padding-top:2px}.srv i{width:12px;height:12px;border-radius:50%;background:var(--a);margin-top:7px;z-index:1}.srv i.x{background:var(--bg);border:2.5px solid var(--a)}.srv li:not(:last-child)::before{content:"";position:absolute;left:81px;top:12px;bottom:-8px;border-left:1.5px solid var(--rule)}.srv b{font-weight:600}.srv span span{display:block}
+@media(max-width:960px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.srvb{grid-column:1/-1;order:3}}
+@media(max-width:520px){.stage{gap:12px}.ph{height:380px;border-width:6px;border-radius:26px}.ph form{padding:6px}}
+</style>
+<section class="sec"><div class="head"><h2>Press send</h2><p>Write a message and send it. The timeline shows what the server does before it reaches Sana. Then use up the rate limit, or make delivery fail.</p></div>
+<figure><div class="ctl" id="c"></div><div class="stage"><div class="ph"><header><b>Weekend plans</b><span class="small">You</span></header><div class="m" id="ma"></div><form id="f"><input type="text" id="msg" value="Dinner at 8?" maxlength="80" autocomplete="off" aria-label="Message"><button aria-label="Send"><svg viewBox="0 0 16 16"><path d="M1 1l14 7-14 7 3-7z"/></svg></button></form></div><div class="srvb"><ul class="srv" id="ev" aria-live="polite"></ul></div><div class="ph"><header><b>Weekend plans</b><span class="small">Sana</span></header><div class="m" id="mb"></div></div></div>
+<figcaption>The limits, retry count, waits and event names are the repository defaults. People and messages are made up, playback of the waits is shortened, and the shared chat name is only for this page.</figcaption></figure></section>
+<section class="sec"><div class="head"><h2>Architecture</h2><p>Select a component to see its role.</p></div><figure id="sys"></figure></section>
+<section class="sec"><div class="head"><h2>Design decisions</h2><p>A chat message looks instant. These choices keep it that way when something behind it goes wrong.</p></div>
+<div class="notes"><div><h3>Cheapest check first</h3><p>The rate limiter runs before authentication. Each client has 100 tokens that refill every minute. Beyond that, nothing else does any work.</p></div><div><h3>Save, then deliver</h3><p>The message is written to the database before it joins the queue. The sender does not wait for delivery, and a failed delivery cannot lose a saved message.</p></div><div><h3>Give up gracefully</h3><p>Retries wait 1 second, then 2. After three failures the message moves to a dead-letter queue, where it can be replayed once the fault is fixed.</p></div></div></section>
+<script>
+{
+let S,tm=[],A=[['Sana','Anyone free on Saturday?']],B=[['Sana','Anyone free on Saturday?']];
+const paint=(st='')=>{const f=(l,me)=>l.slice(-5).map(([w,t])=>`<div class="b ${w===me?'me':''}">${esc(t)}</div>`).join('');$('#ma').innerHTML=f(A,'You')+(st?`<div class="t">${st}</div>`:'');$('#mb').innerHTML=f(B,'Sana')};
+const plan=text=>{const o=[];if(S.req>100)return[['0 ms',1,'Rate limiter','429, too many requests. Nothing after this runs.',0,'Not sent, try again later']];
+ o.push(['0 ms',0,'Rate limiter',`${100-S.req} of 100 tokens left`,0,'Sending'],['',0,'Token check','JWT verified, body validated',250],['',0,'Message service','Sender is in this conversation. One row written to SQLite.',300],['',0,'Queued','The sender gets a reply now.',300,'Sent']);
+ let t=0;for(let i=1;i<=3;i++){const bad=i<=S.fail;o.push([`+${t} s`,bad,`Delivery, attempt ${i}`,bad?'Handler failed':'message:new sent to the conversation and to each friend',i===1?400:500*2**(i-2),bad?'':'Delivered']);if(!bad)return o;if(i<3)t+=2**(i-1)}
+ o.push(['',1,'Dead-letter queue','Kept with its error, ready to replay',400,'Sent']);return o};
+const list=(p,n)=>$('#ev').innerHTML=p.map((e,i)=>`<li class="${i<n?'':'w'}"><time>${e[0]}</time><i class="${e[1]?'x':''}"></i><span><b>${e[2]}</b><span class="small">${e[3]}</span></span></li>`).join('');
+const send=(text,now)=>{tm.forEach(clearTimeout);tm=[];A=A.slice(0,1);B=B.slice(0,1);A.push(['You',text]);const p=plan(text);let at=0,st='';p.forEach((e,i)=>{const go=()=>{list(p,i+1);st=e[5]||st;if(e[5]==='Delivered')B.push(['You',text]);paint(st)};if(now||calm)go();else{at+=e[4];tm.push(setTimeout(go,at))}})};
+const go=now=>{const t=$('#msg').value.trim();if(t)send(t,now)};
+S=controls('#c',{req:{l:'Requests this minute',min:1,max:120,v:12},fail:{l:'Failed deliveries in a row',min:0,max:3,v:1}},()=>go(true));go(true);
+$('#f').onsubmit=e=>{e.preventDefault();go(false)};
+system('#sys',{w:1100,h:270,nodes:{cl:[100,50,'Client','web app','Sends messages over HTTP and listens on a live connection.'],mw:[325,50,'Middleware','limit, JWT, validate','A token-bucket limiter, then token and body checks. The cheapest comes first.'],sv:[550,50,'Message service','Express','Checks membership, saves the message, then publishes it.'],q:[775,50,'Message queue','3 attempts','Separates saving from delivery, and retries with growing waits.'],io:[1000,50,'Socket.IO','rooms','Each conversation has a room and each person has one too, so friends in another chat still hear about it.'],ca:[325,210,'LRU cache','recent reads','Keeps recently read rows in memory, so repeated reads skip the database.'],db:[550,210,'SQLite','messages','The permanent record of users, conversations and messages.'],dl:[775,210,'Dead-letter queue','replay later','Holds messages that failed three times, with the error.'],fr:[1000,210,'Friends','message:new','Everyone in the conversation receives the event.']},edges:[['cl','mw'],['mw','sv'],['sv','q'],['q','io'],['sv','db'],['db','ca'],['q','dl',1],['io','fr']]});
+}
+</script>
+
+</main>
+<footer class="next in"><a href="octagon.html"><span>Next project</span><span class="serif">Octagon</span></a></footer>
 </body>
 </html>

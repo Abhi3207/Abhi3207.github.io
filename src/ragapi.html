@@ -1,0 +1,48 @@
+<style>
+.con{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--ink);border-radius:6px;overflow:hidden}
+.ctl .f.txt{flex-basis:100%;max-width:560px}
+.doc{padding:22px 26px;font:500 17px/1.6 Spectral,Georgia,serif}.doc .k{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--rule);background:none;padding:5px 0 5px 14px;margin-bottom:8px;font:inherit;line-height:1.5}.doc .k.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 15%,var(--bg))}.doc .k u{text-decoration-style:dotted;text-underline-offset:4px}.doc .k small{display:block;font:13px/1.4 Inter,sans-serif;color:var(--soft)}
+.term{color-scheme:dark;background:#15171b;color:#e9e9ec;padding:22px 24px;min-height:480px}.term .mono b{color:#dccb5a;font-weight:400}.term .mono i{color:#9a9faa;font-style:normal}.bt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+h4{font:600 15px/1.3 Inter,sans-serif;margin:0 0 14px}
+@media(max-width:860px){.con{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec"><div class="head"><h2>Ask the document</h2><p>Type a question. The document is shown as the chunks it was split into, with the retrieved ones marked. The dark panel shows the response as the API streams it.</p></div>
+<figure><div class="ctl" id="c"></div><div class="con"><div class="doc"><h4 id="dh"></h4><div id="doc"></div></div><div class="term"><div class="bt"><h4 style="margin:0">POST /ask/stream</h4><button class="btn" id="send" type="button">Send</button></div><pre class="mono" id="out" aria-live="off"></pre></div></div>
+<figcaption>The chunkers, prompt and event order are ported from the repository. No model runs in your browser: word overlap stands in for nomic-embed-text, and the most relevant sentence stands in for the answer from qwen2.5. Event contents are simplified, and the document is made up.</figcaption></figure></section>
+<section class="sec"><div class="head"><h2>Architecture</h2><p>The top row prepares and searches documents, the bottom row writes the answer. Select a component for its role.</p></div><figure id="sys"></figure></section>
+<section class="sec"><div class="head"><h2>Design decisions</h2><p>Small choices about text decide most of the quality. The controls above let you feel each one.</p></div>
+<div class="notes"><div><h3>Three ways to split</h3><p>Small chunks match sharply but lose their surroundings. Try recursive splitting at 80 characters: "The class has eight places" no longer says which class.</p></div><div><h3>Overlap keeps the thread</h3><p>Each recursive chunk can repeat the end of the one before. The cost is storing some text twice. Repeated text is underlined above.</p></div><div><h3>Sources first</h3><p>The stream sends the retrieved context before the first token, so readers can see what an answer rests on while it is being written.</p></div></div></section>
+<script>
+{
+const DOC=`Mira runs a small bakery in Pune. She opened it in 2019 after ten years as a pastry chef. The shop sells sourdough, buns and seasonal cakes.
+
+The bakery opens at 7 in the morning. It closes at 2 in the afternoon, or earlier if the bread sells out. It is closed on Mondays.
+
+Orders for birthday cakes need three days of notice. Customers can order by phone or in the shop. A deposit of 30 percent is required for every cake order.
+
+Mira teaches a sourdough class on the first Sunday of each month. The class has eight places and costs 1500 rupees. Students take home a starter and a loaf.`;
+const paragraph=t=>t.split('\n\n').map(s=>s.trim()).filter(Boolean);
+const recursive=(t,size,ov)=>{const out=[],cut=(x,seps)=>{if(x.length<=size){out.push(x.trim());return}if(!seps.length){out.push(x.slice(0,size).trim());cut(x.slice(size),[]);return}
+  x.split(seps[0]).filter(Boolean).forEach(p=>p.length<=size?out.push(p.trim()):cut(p,seps.slice(1)))};cut(t,['\n\n','\n','. ',' ','']);
+ const m=[];let cur=out[0];out.slice(1).forEach(p=>{if((cur+' '+p).length<=size)cur+=' '+p;else{m.push(cur.trim());cur=ov>0?cur.slice(-ov)+' '+p:p}});if(cur.trim())m.push(cur.trim());return m};
+const sentence=(t,size)=>{const out=[];let cur=[],n=0;t.trim().split(/(?<=[.!?])\s+/).forEach(s=>{const k=n+s.length+(cur.length?1:0);if(k>size&&cur.length){out.push(cur.join(' '));cur=[s];n=s.length}else{cur.push(s);n=k}});if(cur.length)out.push(cur.join(' '));return out};
+const stop=new Set('a an and are as at be by can do does for from has have how i if in is it its my of on or she the that to was what when where which who will with you much many each every'.split(' '));
+const toks=s=>(s.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>!stop.has(w)).map(w=>w.replace(/(ies|es|s|ing|ed)$/,'').replace(/e$/,'')||w);
+const near=Object.fromEntries(Object.entries({cost:'rupees deposit percent',price:'rupees costs deposit',hours:'morning afternoon closes',time:'morning afternoon',teach:'class',learn:'class',lesson:'class',course:'class',open:'morning',own:'runs',bread:'sourdough loaf'}).map(([k,v])=>[toks(k)[0],toks(v)]));
+const vec=(s,q)=>{const v={};toks(s).forEach(w=>{v[w]=(v[w]||0)+1;if(q)(near[w]||[]).forEach(x=>v[x]=(v[x]||0)+.5)});return v};
+let timer,parts=[];
+const show=n=>{$('#out').innerHTML=parts.slice(0,n).join('')};
+const draw=S=>{clearInterval(timer);const ch=S.how==='paragraph'?paragraph(DOC):S.how==='recursive'?recursive(DOC,S.size,S.ov):sentence(DOC,S.size),df={};
+ ch.forEach(c=>new Set(toks(c)).forEach(w=>df[w]=(df[w]||0)+1));const w=x=>Math.log(1+ch.length/(df[x]||.5));
+ const sim=(a,b)=>{let t=0,x=0,y=0;for(const k in a){x+=(a[k]*w(k))**2;if(b[k])t+=a[k]*b[k]*w(k)**2}for(const k in b)y+=(b[k]*w(k))**2;return x&&y?t/Math.sqrt(x*y):0};
+ const qv=vec(S.q,1),c=ch.map((t,i)=>({t,i,s:sim(qv,vec(t))})),top=[...c].sort((a,b)=>b.s-a.s).slice(0,S.k);top.forEach(x=>x.top=1);
+ const best=top.flatMap(x=>x.t.split(/(?<=[.!?])\s+/)).map(t=>({t,s:sim(qv,vec(t))})).sort((a,b)=>b.s-a.s)[0],ans=best&&best.s>0?best.t:"The context doesn't contain relevant information.";
+ $('#dh').textContent=`Bakery profile, ${ch.length} chunks`;
+ $('#doc').innerHTML=c.map((x,i)=>{let o=0;if(i&&S.how==='recursive'&&S.ov){for(let n=Math.min(S.ov,x.t.length);n>4;n--)if(ch[i-1].endsWith(x.t.slice(0,n))){o=n;break}}return `<div class="k ${x.top?'on':''}">${o?`<u>${esc(x.t.slice(0,o))}</u>`:''}${esc(x.t.slice(o))}<small>similarity ${x.s.toFixed(2)}${x.top?', sent to the model':''}</small></div>`}).join('');
+ parts=[`<i>{ "question": "${esc(S.q)}", "n_results": ${S.k} }</i>\n\n`,`<b>event: context</b>\n${top.map(x=>`chunk ${x.i+1}: ${esc(x.t.slice(0,64))}${x.t.length>64?'…':''}`).join('\n')}\n\n`,'<b>event: token</b>\n',...ans.split(/(?<= )/).map(esc),'\n\n<b>event: done</b>'];show(99)};
+$('#send').onclick=()=>{clearInterval(timer);if(calm)return show(99);let n=1;show(n);timer=setInterval(()=>{show(++n);if(n>=parts.length)clearInterval(timer)},130)};
+draw(controls('#c',{q:{l:'Question',text:1,v:'How much does the sourdough class cost?'},how:{l:'Chunking',v:'paragraph',opts:{paragraph:'Paragraph',recursive:'Recursive',semantic:'Sentence groups'}},size:{l:'Chunk size',min:60,max:500,step:20,v:200},ov:{l:'Overlap, recursive only',min:0,max:60,step:10,v:50},k:{l:'Results',min:1,max:5,v:1}},draw));
+$('#q').onkeydown=e=>{if(e.key==='Enter')$('#send').click()};
+system('#sys',{w:1100,h:270,nodes:{cl:[100,50,'Client','HTTP','Adds documents and asks questions, in one turn or across a conversation.'],api:[325,50,'FastAPI','keys, rate limits','Checks the API key and the rate limit before doing any work.'],ch:[550,50,'Chunker','three strategies','Splits a document by paragraph, recursively, or by groups of sentences.'],em:[775,50,'Embeddings','nomic-embed-text','Turns chunks and questions into vectors.'],db:[1000,50,'ChromaDB','vector store','Keeps the chunks and finds those closest to a question.'],pr:[1000,210,'Prompt','context + question','Combines the chunks with the question, and tells the model to say so when they hold no answer.'],llm:[775,210,'Ollama','qwen2.5, local','Writes the answer on your own machine. No text leaves it.'],sse:[100,210,'Event stream','context, tokens, done','Sends sources first, then the answer piece by piece.']},edges:[['cl','api'],['api','ch'],['ch','em'],['em','db'],['db','pr'],['pr','llm'],['llm','sse'],['sse','cl']]});
+}
+</script>

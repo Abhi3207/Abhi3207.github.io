@@ -3,20 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Smart AI Coach explained</title>
-<meta name="claude:search" content="Interactive architecture explainer for Smart AI Coach. Technician KPIs, a QLoRA fine-tuned flan-t5-xl and micro-batched GPU serving. Data flows left to right through columns joined by coloured ribbons. Visitors change the controls, run the flow, open boxes for the maths and follow a guided tour, in the style of a visual model explainer.">
-<meta name="description" content="Technician KPIs, a QLoRA fine-tuned flan-t5-xl and micro-batched GPU serving.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
-<link rel="stylesheet" href="explain.css">
+<title>Smart AI Coach case study</title>
+<meta name="claude:search" content="Case study of Smart AI Coach. Personal coaching and performance reviews for field technicians, written by a fine-tuned language model. Has a clickable architecture diagram, an interactive figure and notes on the design decisions, in an editorial layout.">
+<meta name="description" content="Personal coaching and performance reviews for field technicians, written by a fine-tuned language model.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
 </head>
-<body>
-<header><div><a href="../index.html#coach">Back to portfolio</a><h1>Smart AI Coach</h1><span style="font-size:15px;color:var(--soft)">Verizon</span></div><div id="ctl"></div></header>
-<main id="stage" tabindex="-1"><div id="flow"></div></main>
-<aside id="card" aria-label="Guide"><button class="x" type="button" aria-label="Close guide">×</button><h2></h2><p id="say" aria-live="polite">Technician KPIs, a QLoRA fine-tuned flan-t5-xl and micro-batched GPU serving.</p>
-<div class="foot"><button class="btn alt" id="prev" type="button">Back</button><progress aria-hidden="true"></progress><span id="count"></span><button class="btn" id="next" type="button">Next</button></div><p class="note" id="note"></p></aside>
-<button class="btn" id="open" type="button" hidden>Open guide</button>
-<dialog id="zoom"><div></div><button class="btn" type="button" style="margin-top:12px">Close</button></dialog>
-<script src="explain.js"></script>
-<script src="coach.js"></script>
+<body data-p="coach">
+<header class="cover"><div class="in">
+<nav aria-label="Site"><a href="../index.html">Abhinay Reddy</a><a href="../index.html#work">Experience</a><a href="../index.html#contact">Contact</a></nav>
+<div class="top"><div><h1>Smart AI Coach</h1><p class="lede">Personal coaching and performance reviews for field technicians, written by a fine-tuned language model.</p></div><div data-art="coach"></div></div>
+<dl class="facts"><div><dt>Company</dt><dd>Verizon</dd></div><div><dt>Result</dt><dd>46% lower on-field error rate</dd></div><div><dt>Built with</dt><dd>flan-t5-xl, QLoRA, Gemini, GKE</dd></div></dl>
+</div></header>
+<script src="../assets/art.js"></script>
+<script src="../assets/kit.js"></script>
+<main class="in">
+<style>
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.kp{display:block;padding:14px 0 6px;border-top:1px solid var(--rule)}.kp>span{display:flex;justify-content:space-between;gap:12px}.kp b{font-weight:600}
+.tick{position:relative;display:block;height:16px;font-size:13px;color:var(--soft)}.tick i{position:absolute;transform:translateX(-50%);font-style:normal;white-space:nowrap}.tick i::before{content:"";position:absolute;left:50%;bottom:100%;height:34px;border-left:2px solid var(--ink)}
+.letter{border:1px solid var(--rule);box-shadow:0 1px 0 var(--rule),0 10px 30px rgb(0 0 0/.07);padding:clamp(22px,3vw,40px);font:500 18.5px/1.55 Spectral,Georgia,serif;min-height:340px}.letter h3{margin-bottom:14px}.letter p+p{margin-top:14px}.letter b{color:var(--a);font-weight:500}
+.gantt{display:grid;gap:22px}.gantt .r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}.gantt .t{position:relative;height:46px;background:var(--wash)}.gantt .t i{position:absolute;top:0;bottom:0;display:flex}.gantt .t u{background:repeating-linear-gradient(135deg,var(--soft) 0 1px,transparent 1px 5px);border:1px solid var(--soft)}.gantt .t s{background:var(--a);flex:1;border-right:2px solid var(--wash)}
+.lora{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}.lora svg{display:block;width:100%;max-width:440px;height:auto}.lora text{font:14px Inter,sans-serif;fill:var(--ink)}.big{font:500 clamp(40px,5vw,60px)/1 Spectral,serif;color:var(--a)}
+@media(max-width:800px){.score,.lora{grid-template-columns:minmax(0,1fr);gap:28px}.gantt .r{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="sec"><div class="head"><h2>From numbers to advice someone can use</h2><p>Set a technician's results. The model's job is to turn the gaps into a short review with one concrete action for each, largest gap first.</p></div>
+<figure><div class="score"><div id="kp"></div><div class="letter" id="letter" aria-live="polite"></div></div><figcaption>Figure 1. Measures, targets and wording are invented for this page. The review here is assembled from templates and no model is running.</figcaption></figure></section>
+<section class="sec"><div class="head"><h2>Teaching a large model with a small adapter</h2><p>QLoRA freezes the original weights and stores them in 4-bit form. Training only changes two thin matrices beside each chosen layer. The rank sets how thin.</p></div>
+<figure><div class="ctl" id="c1"></div><div class="lora"><svg viewBox="0 0 440 340" id="mat" role="img" aria-label="One frozen weight matrix beside its two thin trained matrices, drawn to scale"></svg><div><div class="big" id="lm"></div><p id="lt" style="margin-top:12px"></p></div></div>
+<figcaption>Figure 2. One 2048 × 2048 layer and its adapter, drawn to scale. Rank and target layers are assumptions for the arithmetic, which uses flan-t5-xl's published dimensions. Totals assume the query and value layers of all 72 attention blocks.</figcaption></figure></section>
+<section class="sec"><div class="head"><h2>Keeping the GPU busy</h2><p>Every run on a GPU has a fixed start-up cost. An async queue collects requests for a moment, so a micro-batch can share that cost.</p></div>
+<figure><div class="ctl" id="c2"></div><div class="gantt" id="g"></div><figcaption>Figure 3. Twelve waiting requests on one GPU. Hatched is fixed cost and solid is work. Timings are examples: 80 ms per run plus 12 ms per request.</figcaption></figure></section>
+<section class="sec"><div class="head"><h2>Architecture</h2><p>The top row serves a review. The bottom row trains and tests the model behind it. Select a component for its role.</p></div><figure id="sys"></figure></section>
+<section class="sec"><div class="head"><h2>What I built</h2><ul class="did"><li>Fine-tuned flan-t5-xl with QLoRA on synthetic data generated with Gemini, to give field technicians personalized coaching actions and performance reviews.</li><li>Reduced on-field technician error rate by 46%, directly improving first-visit resolution quality.</li><li>Built an evaluation framework with ROUGE, recall@K, A/B testing and error analysis to improve output quality and track model versions.</li><li>Deployed a high-throughput GPU inference service on GKE with dedicated node pools, async queuing and micro-batching to control GPU cost and latency.</li></ul></div></section>
+<script>
+{
+const K=[['First-visit fix rate',85,62,'Before leaving, run the full line test and confirm it with the customer.'],['On-time arrival',90,88,'Check the next address before closing the current job.'],['Complete job notes',95,79,'Record the part and the test result while still on site.']],v=K.map(k=>k[2]);
+$('#kp').innerHTML=K.map((k,i)=>`<label class="kp" for="k${i}"><span><b>${k[0]}</b><output id="v${i}"></output></span><input type="range" id="k${i}" min="40" max="100" value="${k[2]}"><span class="tick"><i style="left:calc(8px + (100% - 16px)*${(k[1]-40)/60})">target ${k[1]}%</i></span></label>`).join('');
+const letter=()=>{v.forEach((x,i)=>$('#v'+i).textContent=x+'%');const g=K.map((k,i)=>({n:k[0],t:k[1],a:k[3],v:v[i],d:k[1]-v[i]})),bad=g.filter(x=>x.d>0).sort((a,b)=>b.d-a.d),ok=g.filter(x=>x.d<=0);
+ $('#letter').innerHTML='<h3>Your review this month</h3>'+(ok.length?`<p>${ok.map(x=>x.n).join(' and ')} met the target. Keep it up.</p>`:'')+bad.map(x=>`<p>${x.n} is ${x.d} point${x.d>1?'s':''} below target. <b>${x.a}</b></p>`).join('')};
+$('#kp').oninput=e=>{v[+e.target.id.slice(1)]=+e.target.value;letter()};letter();
+const lora=S=>{const n=72*2*4096*S.rank,w=Math.max(1.2,300*S.rank/2048);$('#mat').innerHTML=`<rect x="1" y="30" width="300" height="300" fill="var(--wash)" stroke="var(--soft)"/><text x="1" y="18">Frozen, 4-bit</text><rect x="330" y="30" width="${w}" height="300" fill="var(--a)"/><rect x="355" y="30" width="84" height="${w}" fill="var(--a)"/><text x="330" y="18">Trained</text>`;
+ $('#lm').textContent=(n/1e6).toFixed(1)+' million';$('#lt').textContent=`trained weights, about ${(n/2.85e9*100).toFixed(2)}% of the model's 2.85 billion. A higher rank can learn more detail, but it uses more memory and can overfit.`};
+lora(controls('#c1',{rank:{l:'Rank',min:4,max:64,step:4,v:16}},lora));
+const gan=S=>{const row=(b,l)=>{let t=0,o='';for(let i=0;i<12;i+=b){const n=Math.min(b,12-i),d=80+12*n;o+=`<i style="left:${t/11.04}%;width:${d/11.04}%"><u style="width:${80/d*100}%"></u>${'<s></s>'.repeat(n)}</i>`;t+=d}return `<div class="r"><div><b style="font-weight:600">${l}</b><br><span class="small">${t} ms</span></div><div class="t">${o}</div></div>`};$('#g').innerHTML=row(1,'One at a time')+row(S.b,S.b===1?'Batches of 1':`Batches of ${S.b}`)};
+gan(controls('#c2',{b:{l:'Batch size',min:1,max:12,v:4}},gan));
+system('#sys',{w:1100,h:300,groups:[[0,0,1100,125,'Serving on GKE'],[0,165,1100,125,'Training and testing']],nodes:{kpi:[106,74,'Technician data','performance','The results that a review is based on.'],q:[328,74,'Async queue','absorbs bursts','Holds requests so callers do not wait on a busy GPU.'],mb:[550,74,'Micro-batcher','groups requests','Sends several requests to the GPU together, which controls cost and latency.'],m:[772,74,'flan-t5-xl','dedicated GPU pool','The fine-tuned model, running on its own GKE node pool.'],out:[994,74,'Review','coaching actions','What the technician reads.'],gem:[106,239,'Gemini','writes examples','Generates the synthetic training examples.'],syn:[328,239,'Synthetic data','training set','Examples of reviews and coaching for the model to learn from.'],ql:[550,239,'QLoRA','trains an adapter','Fine-tunes a small adapter and leaves the base model frozen.'],ev:[772,239,'Evaluation','versions compared','ROUGE, recall@K, A/B tests and error analysis show whether a version is better than the last.']},edges:[['kpi','q'],['q','mb'],['mb','m'],['m','out'],['gem','syn'],['syn','ql'],['ql','ev'],['ev','m']]});
+}
+</script>
+
+</main>
+<footer class="next in"><a href="convoiq.html"><span>Next project</span><span class="serif">ConvoIQ</span></a></footer>
 </body>
 </html>

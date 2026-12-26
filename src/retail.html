@@ -1,0 +1,48 @@
+<style>
+.feeds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.feeds canvas{display:block;width:100%;aspect-ratio:16/10;background:#0b0c0f;border-radius:3px}
+.feeds .cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-top:10px}.feeds .cap b{font:500 34px/1.1 Spectral,serif}.feeds .cap span{font-size:15px;color:var(--soft)}
+.real{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);margin-top:18px;padding-top:14px}.real b{font:500 34px/1.1 Spectral,serif;margin-right:10px}
+.iou{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}.iou .m{table-layout:fixed;border-collapse:separate;border-spacing:3px}.iou .m td{height:48px;text-align:center;border:0;padding:0;vertical-align:middle;font-size:15px}.iou .m td.w{outline:2.5px solid var(--ink)}.iou .m th{border:0;padding:2px 0;vertical-align:middle}
+.iou .t td:last-child{font-weight:600}
+.num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.num b{display:block;font:500 clamp(32px,4.6vw,56px)/1.1 Spectral,serif}.num>div{border-top:1px solid var(--ink);padding-top:12px}
+@media(max-width:760px){.feeds,.iou,.num{grid-template-columns:minmax(0,1fr)}.iou{gap:20px}}
+</style>
+<section class="sec"><div class="head"><h2>The same shoppers, seen by two cameras</h2><p>Both views follow the same people through the same store. Only the frame rate differs. When frames are too far apart, a fast walker loses their ID and is counted again.</p></div>
+<figure><div class="night"><div class="ctl" id="c"></div><div class="feeds"><div><canvas id="cvA" role="img" aria-label="Store floor tracked at a low frame rate"></canvas><div class="cap"><span id="la"></span><span><b id="na">0</b> counted</span></div></div><div><canvas id="cvB" role="img" aria-label="Store floor tracked at 36 frames per second"></canvas><div class="cap"><span>36 frames a second</span><span><b id="nb">0</b> counted</span></div></div></div><div class="real"><span><b id="nr">0</b>people walked in</span><button class="btn" id="again" type="button">Start again</button></div></div>
+<figcaption>A toy simulation with invented shoppers. It matches each person to the nearest position in the last frame, which is simpler than the production tracker.</figcaption></figure></section>
+<section class="sec"><div class="num"><div><b>35–40 fps</b>on the device, up from 12–20</div><div><b>50%</b>less compute and infrastructure cost</div><div><b>40%</b>fewer model parameters</div></div></section>
+<section class="sec"><div class="head"><h2>Architecture</h2><p>Select a component to see its role.</p></div><figure id="sys"></figure></section>
+<section class="sec"><div class="head"><h2>Keeping someone who is half hidden</h2><p>A tracker compares old boxes with new ones by overlap, called IoU. ByteTrack matches the confident boxes first, then gives the weak ones a second chance instead of throwing them away.</p></div>
+<figure><div class="ctl" id="c2"></div><div class="iou"><table class="m" id="m"></table><table class="t" id="t"></table></div><figcaption>Rows are people from the last frame, columns are boxes in the new one. Outlined cells are matches. Positions are invented, and overlap and matching are computed live.</figcaption></figure></section>
+<section class="sec"><div class="head"><h2>What I built</h2><ul class="did"><li>A real-time visitor tracking system with YOLO, RF-DETR, ByteTrack and Deep SORT on an OAK-D edge camera.</li><li>A fine-tuned RF-DETR that tells customers, agents and security staff apart, so staff do not inflate the count.</li><li>A smaller, faster pipeline: compute and infrastructure cost down by 50%, parameters down by 40%, and frame rate up from 12–20 to 35–40 fps.</li></ul></div></section>
+<script>
+{
+const W=640,H=400,GATE=19,hue=['#ff9d66','#7cc4ff','#ffe08a','#9be7c4','#f5a3d0'];let people,real,tNew;
+const cams=[{c:$('#cvA'),n:$('#na'),fps:12},{c:$('#cvB'),n:$('#nb'),fps:36}];
+const reset=()=>{people=[];real=tNew=0;cams.forEach(k=>{k.t=[];k.ids=0;k.dt=0})};
+const see=k=>{const free=new Set(k.t),next=[];people.filter(p=>p.x>0&&p.x<W).forEach(p=>{const x=p.x+(Math.random()-.5)*3,y=p.y+(Math.random()-.5)*3;let b=null,bd=GATE;free.forEach(t=>{const d=Math.hypot(t.x-x,t.y-y);if(d<bd){bd=d;b=t}});if(b)free.delete(b);next.push({x,y,id:b?b.id:++k.ids,tr:[...(b?b.tr:[]).slice(-60),[x,y]]})});k.t=next};
+const aisles=[42,200,358];
+const tick=dt=>{tNew-=dt;if(tNew<=0&&people.length<8){const r=Math.random()<.5;people.push({x:r?-8:W+8,y:aisles[Math.floor(Math.random()*3)]+(Math.random()-.5)*44,v:(r?1:-1)*(70+Math.random()*165),w:Math.random()*6});tNew=.7}
+ people.forEach(p=>{p.x+=p.v*dt;p.w+=dt*2;p.y+=Math.sin(p.w)*9*dt;if(!p.seen&&p.x>0&&p.x<W){p.seen=1;real++}});people=people.filter(p=>p.x>-20&&p.x<W+20);cams.forEach(k=>{k.dt+=dt;if(k.dt>=1/k.fps){k.dt%=1/k.fps;see(k)}})};
+const paint=()=>{cams.forEach(k=>{const x=k.c.getContext('2d'),s=k.c.width/W;x.setTransform(s,0,0,s,0,0);x.fillStyle='#0b0c0f';x.fillRect(0,0,W,H);
+ [90,230,370,510].forEach(a=>[80,238].forEach(b=>{x.fillStyle='#22252c';x.fillRect(a-35,b,90,82);x.fillStyle='#2e323b';x.fillRect(a-35,b,90,5);x.fillStyle='#181a20';for(let i=1;i<4;i++)x.fillRect(a-35,b+i*21,90,2)}));
+ k.t.forEach(t=>{const h=hue[t.id%5];x.strokeStyle=h;x.globalAlpha=.55;x.lineWidth=2.5;x.beginPath();t.tr.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.stroke();x.globalAlpha=1});
+ people.forEach(p=>{x.fillStyle='#8d93a1';x.beginPath();x.ellipse(p.x,p.y,6.5,12,0,0,7);x.fill();x.fillStyle='#f1f1f3';x.beginPath();x.arc(p.x,p.y,6,0,7);x.fill()});
+ x.font='600 15px Inter,sans-serif';x.lineWidth=2;k.t.forEach(t=>{x.strokeStyle=x.fillStyle=hue[t.id%5];x.strokeRect(t.x-15,t.y-19,30,38);x.fillText(t.id,t.x-14,t.y-24)});k.n.textContent=k.ids});$('#nr').textContent=real};
+const ahead=s=>{for(let i=0;i<s*120;i++)tick(1/120)},start=()=>{reset();ahead(calm?20:5);paint()};
+const set=S=>{cams[0].fps=S.fps;$('#la').textContent=S.fps+' frames a second';start()};
+const size=()=>{cams.forEach(k=>{k.c.width=Math.max(320,k.c.clientWidth*Math.min(2,devicePixelRatio||1));k.c.height=k.c.width*H/W});if(people)paint()};size();
+set(controls('#c',{fps:{l:'Left camera, frames a second',min:8,max:40,v:12}},set));$('#again').onclick=start;
+const ro=new ResizeObserver(size);ro.observe(cams[0].c);
+let vis=true,prev=0;const io=new IntersectionObserver(e=>vis=e[0].isIntersecting);io.observe(cams[0].c);
+const loop=now=>{const dt=Math.min(.05,(now-prev)/1000);prev=now;if(vis){for(let i=0;i<6;i++)tick(dt/6);paint()}requestAnimationFrame(loop)};if(!calm)requestAnimationFrame(loop);
+const ppl=[['Customer',30,40,150,8,.93],['Agent',150,30,-20,10,.9],['Customer',95,95,120,-10,.84],['Security',172,104,0,4,.88],['Customer',50,108,95,6,.38]];
+const iou=(a,b)=>{const w=Math.max(0,24-Math.abs(a[0]-b[0])),h=Math.max(0,38-Math.abs(a[1]-b[1])),i=w*h;return i/(1824-i)};
+const match=S=>{const old=ppl.map(p=>[p[1],p[2]]),nw=ppl.map(p=>[p[1]+p[3]/36,p[2]+p[4]/36]),m=old.map(a=>nw.map(b=>iou(a,b))),strong=ppl.map(p=>p[5]>=.6);
+ const got=strong.map((s,i)=>s||S.two==='on'?i:-1);
+ $('#m').innerHTML=`<tr><th></th>${ppl.map((_,i)=>`<th style="text-align:center">box ${i+1}</th>`).join('')}</tr>`+m.map((r,i)=>`<tr><th>#${i+1}</th>${r.map((v,j)=>`<td class="${got[i]===j?'w':''}" style="background:color-mix(in srgb,var(--a) ${Math.round(6+44*v)}%,var(--bg))">${v.toFixed(2)}</td>`).join('')}</tr>`).join('');
+ $('#t').innerHTML='<tr><th>Box</th><th>Person</th><th>Detector is</th><th>Result</th></tr>'+ppl.map((p,i)=>`<tr><td>${i+1}</td><td>${p[0]}</td><td>${pct(p[5])} sure</td><td>${strong[i]?`Keeps #${i+1}`:got[i]===i?`Keeps #${i+1}, second pass`:`Dropped, #${i+1} is lost`}</td></tr>`).join('')};
+match(controls('#c2',{two:{l:'Second pass for weak boxes',v:'on',opts:{on:'On',off:'Off'}}},match));
+system('#sys',{w:1100,h:150,groups:[[212,0,676,150,'Per-frame pipeline']],nodes:{cam:[96,85,'OAK-D camera','in the store','An edge camera, so the work happens close to where the video is captured.'],det:[325,85,'Detector','YOLO, RF-DETR','Finds people in each frame.'],cls:[550,85,'Role','fine-tuned RF-DETR','Tells customers, agents and security staff apart.'],trk:[775,85,'Tracker','ByteTrack, Deep SORT','Gives each person an ID and keeps it from frame to frame.'],cnt:[1004,85,'Visit count','customers only','Counts each customer once and leaves staff out.']},edges:[['cam','det'],['det','cls'],['cls','trk'],['trk','cnt']]});
+}
+</script>

@@ -3,20 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HR-automation explained</title>
-<meta name="claude:search" content="Interactive architecture explainer for HR-automation. A supervisor and six recruitment agents with retries, skips and scoring. Data flows left to right through columns joined by coloured ribbons. Visitors change the controls, run the flow, open boxes for the maths and follow a guided tour, in the style of a visual model explainer.">
-<meta name="description" content="A supervisor and six recruitment agents with retries, skips and scoring.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
-<link rel="stylesheet" href="explain.css">
+<title>HR-automation case study</title>
+<meta name="claude:search" content="Case study of HR-automation. A recruitment pipeline from job posting to final selection, run by a supervisor and six worker agents. Has a clickable architecture diagram, an interactive figure and notes on the design decisions, in an editorial layout.">
+<meta name="description" content="A recruitment pipeline from job posting to final selection, run by a supervisor and six worker agents.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
 </head>
-<body>
-<header><div><a href="../index.html#hr">Back to portfolio</a><h1>HR-automation</h1><span style="font-size:15px;color:var(--soft)">Open source · <a href="https://github.com/Abhi3207/HR-automation">Code on GitHub</a></span></div><div id="ctl"></div></header>
-<main id="stage" tabindex="-1"><div id="flow"></div></main>
-<aside id="card" aria-label="Guide"><button class="x" type="button" aria-label="Close guide">×</button><h2></h2><p id="say" aria-live="polite">A supervisor and six recruitment agents with retries, skips and scoring.</p>
-<div class="foot"><button class="btn alt" id="prev" type="button">Back</button><progress aria-hidden="true"></progress><span id="count"></span><button class="btn" id="next" type="button">Next</button></div><p class="note" id="note"></p></aside>
-<button class="btn" id="open" type="button" hidden>Open guide</button>
-<dialog id="zoom"><div></div><button class="btn" type="button" style="margin-top:12px">Close</button></dialog>
-<script src="explain.js"></script>
-<script src="hr.js"></script>
+<body data-p="hr">
+<header class="cover"><div class="in">
+<nav aria-label="Site"><a href="../index.html">Abhinay Reddy</a><a href="../index.html#work">Experience</a><a href="../index.html#contact">Contact</a></nav>
+<div class="top"><div><h1>HR-automation</h1><p class="lede">A recruitment pipeline from job posting to final selection, run by a supervisor and six worker agents.</p></div><div data-art="hr"></div></div>
+<dl class="facts"><div><dt>Type</dt><dd>Open source</dd></div><div><dt>Agents</dt><dd>Six, plus a supervisor</dd></div><div><dt>Built with</dt><dd>LangGraph, FastAPI, Streamlit</dd></div><div><dt>Code</dt><dd><a href="https://github.com/Abhi3207/HR-automation">github.com/Abhi3207/HR-automation</a></dd></div></dl>
+</div></header>
+<script src="../assets/art.js"></script>
+<script src="../assets/kit.js"></script>
+<main class="in">
+<style>
+.run{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+.st{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:58px;border-top:1px solid var(--rule)}.st:last-child{border-bottom:1px solid var(--rule)}.st b{font-weight:600}.st .o{width:26px;height:26px;border-radius:50%;background:var(--a);display:grid;place-items:center}.st .o svg{width:14px;stroke:var(--bg);stroke-width:2.6;fill:none}.st.bad .o{background:none;border:2px solid var(--a)}.st.bad .o svg{stroke:var(--a)}
+.tries{display:flex;gap:4px}.tries i{width:26px;height:12px;background:var(--a)}.tries i.x{background:none;border:1.5px solid var(--a)}
+.log{background:var(--wash);padding:18px 20px;max-height:380px;overflow:auto}
+.slope svg{display:block;width:100%;height:auto;min-width:560px}.slope{overflow-x:auto}.slope text{font:14.5px Inter,sans-serif;fill:var(--ink)}.slope .h{fill:var(--soft)}
+@media(max-width:860px){.run{grid-template-columns:minmax(0,1fr);gap:24px}}
+</style>
+<section class="sec"><div class="head"><h2>What happens when a stage fails</h2><p>Break a stage and choose how many times it fails. The supervisor retries it, and after too many failures it records the problem and moves on.</p></div>
+<figure><div class="ctl" id="c"></div><div class="run"><div id="st"></div><pre class="mono log" id="log" tabindex="0" aria-label="Supervisor log"></pre></div><figcaption>Routing, retry and skip rules follow the repository, including its default of two retries.</figcaption></figure></section>
+<section class="sec"><div class="head"><h2>Who gets the offer?</h2><p>The final score mixes the resume and the interviews. Change the balance and watch the order on the right. If scheduling or feedback failed above, interviews count as zero here.</p></div>
+<figure><div class="ctl" id="c2"></div><div class="slope" id="sl"></div><figcaption>The shortlist threshold of 60 and the weights of 0.3 and 0.7 are the repository defaults. Candidates are made up. In the project a language model makes the decisions, and here the highest score simply gets the offer.</figcaption></figure></section>
+<section class="sec"><div class="head"><h2>Architecture</h2><p>Agents never call each other. Each updates the shared state and hands control back. Select a component for its role.</p></div><figure id="sys"></figure></section>
+<section class="sec"><div class="head"><h2>Design decisions</h2><p>The interesting part of an agent pipeline is what it does on a bad day. These choices are about that.</p></div>
+<div class="notes"><div><h3>One place to route</h3><p>Everything returns to the supervisor. Routing, retries and logs live in one place, which makes a run easy to follow.</p></div><div><h3>Skip, but say so</h3><p>A stage that keeps failing goes into <code>failed_stages</code>. The run finishes, and the gap stays visible in the result.</p></div><div><h3>Measure each stage</h3><p>An async FastAPI service records per-stage timing and tool-call metrics, and a Streamlit dashboard shows them.</p></div></div></section>
+<script>
+{
+const stages=['Job posting','Resume selection','Interview scheduling','Feedback collection','Candidate ranking','Final selection'],people=[['Asha',88,8.1],['Ben',74,9.0],['Chitra',91,6.2],['Dev',55,8.8],['Elena',67,7.4]];
+let A,B;const ok='<svg viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg>',no='<svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+const st=()=>stages.map((t,i)=>{const f=i===+A.bad?A.fails:0;return{t,f,dead:f>2,n:Math.min(f,3)+(f>2?0:1)}});
+const run=()=>{const s=st(),log=[];s.forEach(x=>{for(let k=1;k<=x.n;k++)log.push(`${x.t.toLowerCase()}: ${k<=x.f?'error':'ok'}${k>1?` (retry ${k-1} of 2)`:''}`);if(x.dead)log.push('  retries used up\n  added to failed_stages, moving on')});log.push('end of run');
+ $('#st').innerHTML=s.map(x=>`<div class="st ${x.dead?'bad':''}"><span class="o">${x.dead?no:ok}</span><span><b>${x.t}</b><br><span class="small">${x.dead?'Skipped after 3 failures':x.n>1?`Passed after ${x.n-1} retr${x.n>2?'ies':'y'}`:'Passed first time'}</span></span><span class="tries" aria-hidden="true">${[...Array(x.n)].map((_,k)=>`<i class="${k<x.f?'x':''}"></i>`).join('')}</span></div>`).join('');
+ $('#log').textContent=log.join('\n');if(B)rank()};
+const rank=()=>{const s=st(),d=i=>s[i].dead,noR=d(1),noI=d(2)||d(3);
+ if(noR||d(4)){$('#sl').innerHTML=`<p style="padding:32px 0">No ranking, because ${noR?'resume selection':'candidate ranking'} was skipped.</p>`;return}
+ const c=people.map(([n,r,i])=>({n,r:r/10,i:noI?0:i,ok:r>=B.cut})).map(x=>({...x,s:x.r*B.w+x.i*(1-B.w)})),top=c.filter(x=>x.ok).sort((a,b)=>b.s-a.s)[0];
+ if(!top){$('#sl').innerHTML='<p style="padding:32px 0">Nobody reaches the shortlist threshold.</p>';return}
+ const Y=v=>350-(v-(noI?0:5))/(noI?10:4.5)*300,X=[150,440,730];
+ const ys=k=>{const o=c.filter(x=>x.ok||k==='r').sort((a,b)=>b[k]-a[k]);let p=-99;const m={};o.forEach(x=>{const y=Math.max(Y(x[k]),p+21);m[x.n]=y;p=y});return m},lr=ys('r'),li=ys('i'),lf=ys('s');
+ $('#sl').innerHTML=`<svg viewBox="0 0 900 400" role="img" aria-label="Candidate scores for resume, interview and final"><g class="h">${['Resume','Interviews','Final score'].map((t,i)=>`<text class="h" x="${X[i]}" y="20" text-anchor="middle">${t}</text>`).join('')}</g><path d="${X.map(x=>`M${x} 34V385`).join('')}" stroke="var(--rule)"/>`+c.map(x=>{const w=x===top;if(!x.ok)return `<circle cx="150" cy="${Y(x.r)}" r="5" fill="none" stroke="var(--soft)"/><text class="h" x="134" y="${lr[x.n]+5}" text-anchor="end">${x.n}, not shortlisted</text>`;return `<path d="M150 ${Y(x.r)}L440 ${Y(x.i)}L730 ${Y(x.s)}" fill="none" stroke="var(--${w?'a':'soft'})" stroke-width="${w?4:1.5}"/>${[[150,x.r],[440,x.i],[730,x.s]].map(([a,b])=>`<circle cx="${a}" cy="${Y(b)}" r="${w?7:5}" fill="var(--${w?'a':'soft'})"/>`).join('')}<text x="134" y="${lr[x.n]+5}" text-anchor="end">${x.n} ${x.r.toFixed(1)}</text><text x="452" y="${li[x.n]-6}">${x.i.toFixed(1)}</text><text x="746" y="${lf[x.n]+5}" style="font-weight:${w?600:400}">${x.s.toFixed(2)} ${x.n}${w&&!d(5)?', offer':''}</text>`}).join('')+'</svg>'};
+A=controls('#c',{bad:{l:'Stage that fails',v:'2',opts:{'-1':'None',...stages}},fails:{l:'Failures in a row',min:1,max:4,v:1}},run);run();
+B=controls('#c2',{w:{l:'Resume weight',min:0,max:1,step:.1,v:.3,fmt:x=>x.toFixed(1)},cut:{l:'Shortlist at',min:40,max:95,step:5,v:60}},rank);rank();
+const X=560;system('#sys',{w:1000,h:420,nh:48,nodes:{dash:[110,45,'Streamlit','dashboard','Shows the progress of a run and its metrics.'],sup:[320,210,'Supervisor','LangGraph','Chooses the next agent, retries errors, skips a stage that keeps failing and stops runaway loops.'],api:[110,210,'FastAPI','async service','Starts runs and reports per-stage timing and tool-call metrics.'],...Object.fromEntries(stages.map((s,i)=>['a'+i,[X,45+i*66,s,'',['Writes the job posting and saves it.','Scores resumes and shortlists candidates.','Arranges interviews for the shortlist.','Collects ratings from interviewers.','Combines resume and interview scores.','Decides on every ranked candidate and gives a reason for each.'][i]]])),state:[840,210,'Shared state','the run so far','Holds results, errors and failed stages. Agents read from it and write to it.']},edges:[['dash','api'],['api','sup'],...stages.map((_,i)=>['sup','a'+i]),...stages.map((_,i)=>['a'+i,'state'])]});
+}
+</script>
+
+</main>
+<footer class="next in"><a href="ragapi.html"><span>Next project</span><span class="serif">rag-api</span></a></footer>
 </body>
 </html>

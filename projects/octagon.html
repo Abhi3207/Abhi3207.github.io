@@ -3,20 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Octagon explained</title>
-<meta name="claude:search" content="Interactive architecture explainer for Octagon. Six healthcare agents behind one orchestrator, with role checks, citations and an audit trail. Data flows left to right through columns joined by coloured ribbons. Visitors change the controls, run the flow, open boxes for the maths and follow a guided tour, in the style of a visual model explainer.">
-<meta name="description" content="Six healthcare agents behind one orchestrator, with role checks, citations and an audit trail.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
-<link rel="stylesheet" href="explain.css">
+<title>Octagon case study</title>
+<meta name="claude:search" content="Case study of Octagon. Six healthcare agents behind one orchestrator, helping Registered Nurses and Medical Directors with prior authorization and case management. Has a clickable architecture diagram, an interactive figure and notes on the design decisions, in an editorial layout.">
+<meta name="description" content="Six healthcare agents behind one orchestrator, helping Registered Nurses and Medical Directors with prior authorization and case management.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
 </head>
-<body>
-<header><div><a href="../index.html#octagon">Back to portfolio</a><h1>Octagon</h1><span style="font-size:15px;color:var(--soft)">Optum</span></div><div id="ctl"></div></header>
-<main id="stage" tabindex="-1"><div id="flow"></div></main>
-<aside id="card" aria-label="Guide"><button class="x" type="button" aria-label="Close guide">×</button><h2></h2><p id="say" aria-live="polite">Six healthcare agents behind one orchestrator, with role checks, citations and an audit trail.</p>
-<div class="foot"><button class="btn alt" id="prev" type="button">Back</button><progress aria-hidden="true"></progress><span id="count"></span><button class="btn" id="next" type="button">Next</button></div><p class="note" id="note"></p></aside>
-<button class="btn" id="open" type="button" hidden>Open guide</button>
-<dialog id="zoom"><div></div><button class="btn" type="button" style="margin-top:12px">Close</button></dialog>
-<script src="explain.js"></script>
-<script src="octagon.js"></script>
+<body data-p="octagon">
+<header class="cover"><div class="in">
+<nav aria-label="Site"><a href="../index.html">Abhinay Reddy</a><a href="../index.html#work">Experience</a><a href="../index.html#contact">Contact</a></nav>
+<div class="top"><div><h1>Octagon</h1><p class="lede">Six healthcare agents behind one orchestrator, helping Registered Nurses and Medical Directors with prior authorization and case management.</p></div><div data-art="octagon"></div></div>
+<dl class="facts"><div><dt>Company</dt><dd>Optum</dd></div><div><dt>When</dt><dd>August 2026 to present</dd></div><div><dt>Used by</dt><dd>Registered Nurses, Medical Directors</dd></div><div><dt>Built with</dt><dd>Multi-agent orchestration, RAG, ServiceNow, CI/CD</dd></div></dl>
+</div></header>
+<script src="../assets/art.js"></script>
+<script src="../assets/kit.js"></script>
+<main class="in">
+<style>
+.desk{border:1px solid var(--ink);border-radius:6px;overflow:hidden;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,3.6fr)}
+.desk>div{padding:20px 22px}.desk>div+div{border-left:1px solid var(--rule)}.desk h3{font:600 15px/1.3 Inter,sans-serif;margin-bottom:12px}
+.ag{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:2px 12px;padding:9px 0;border-top:1px solid var(--rule);align-items:center;color:var(--soft);font-size:15px}.ag.on{color:var(--ink)}.ag.on b{font-weight:600}.ag b{font-weight:400}.ag.off .bar i{background:var(--soft);opacity:.5}
+.ans{font:500 22px/1.45 Spectral,Georgia,serif}.ans sup{font:600 13px Inter,sans-serif;color:var(--a);margin-left:3px}
+.src{border-top:1px solid var(--rule);padding:10px 0;font-size:15px;display:flex;justify-content:space-between;gap:16px}.src b{font-weight:600}.src.no b{text-decoration:line-through;font-weight:400}.src.no span:last-child{color:var(--a);font-weight:600;flex:none}
+.desk ol{margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.45}.desk ol li{border-left:2px solid var(--rule);padding:0 0 14px 14px}.desk ol b{display:block;font-weight:600}
+.desk .side{background:var(--wash)}
+@media(max-width:900px){.desk{grid-template-columns:minmax(0,1fr)}.desk>div+div{border-left:0;border-top:1px solid var(--rule)}}
+</style>
+<section class="sec"><div class="head"><h2>One request, start to finish</h2><p>Choose a question and who is asking. The orchestrator scores each agent, evidence is filtered by role, and every sentence in the answer points to its source.</p></div>
+<figure><div class="ctl" id="c"></div><div class="desk"><div><h3 id="na"></h3><div id="agents"></div></div><div><h3>Answer</h3><p class="ans" id="ans" aria-live="polite"></p><h3 style="margin-top:28px">Evidence</h3><div id="src"></div></div><div class="side"><h3>Audit trail</h3><ol id="log"></ol></div></div>
+<figcaption>A simplified view based on my resume. The policies, incidents, scores and the support analyst role are invented. Nothing here is Optum data or an actual clinical policy.</figcaption></figure></section>
+<section class="sec"><div class="head"><h2>Architecture</h2><p>Select a component to see what it does and what it connects to.</p></div><figure id="sys"></figure></section>
+<section class="sec"><div class="head"><h2>What I built</h2><ul class="did"><li>A six-agent platform with a central orchestration layer that streamlines prior authorization and case management.</li><li>A RAG agent that gives citation-backed answers from clinical guidelines and policies, with audit trails and HIPAA-aligned access controls.</li><li>ServiceNow incident mapping and trending-issue detection, so known issues are resolved at first contact and fewer escalate twice.</li><li>CI/CD releases with automated testing, versioning and traceable deployments across the agent services.</li></ul></div>
+<div class="notes"><div><h3>One front door</h3><p>People ask in one place. They don't need to know which specialist handles what, and new agents can join without changing how anyone asks.</p></div><div><h3>Check access before reading</h3><p>A document an agent never sees cannot leak into its answer. That is safer than trying to remove it afterwards.</p></div><div><h3>Answers you can check</h3><p>Each statement carries its section, and each run leaves a record. A reviewer can follow a decision back to its evidence.</p></div></div></section>
+<script>
+{
+const agents=[['Prior authorization','authorization approve mri scan policy criteria request'],['Case management','case discharge care plan follow patient'],['Guideline answers','policy guideline criteria evidence mri scan discharge'],['ServiceNow mapping','error login portal incident down upload'],['Trending issues','error portal down again many upload'],['Resolution','error fix portal upload login resolve']];
+const asks={mri:['Does this MRI request meet the policy criteria?','request mri policy criteria'],care:['What follow-up does this discharge case need?','discharge case follow care guideline'],portal:['The portal shows an upload error again','portal upload error again']};
+const docs=[['Imaging policy, section 2','clinical','mri scan policy criteria','Six weeks of conservative treatment before imaging.'],['Imaging policy, section 5','clinical','mri request policy','Urgent symptoms skip the waiting period.'],['Discharge guideline, section 1','clinical','discharge care follow guideline','Contact the patient within seven days.'],['Case record','clinical','case care discharge request','Notes for the current case.'],['Known issue: uploads','support','upload error portal','Large files time out. Split the upload.'],['Last 7 days of incidents','support','error portal again upload','Nine similar reports since Monday.']];
+const roles={nurse:['Registered Nurse','clinical'],md:['Medical Director','clinical'],it:['Support analyst','support']};
+const over=(a,b)=>{const A=a.split(' '),B=b.split(' ');return A.filter(x=>B.includes(x)).length/A.length};
+const draw=S=>{const [,w]=asks[S.q],[role,sees]=roles[S.role],a=agents.map(([t,k])=>({t,v:over(w,k)})),on=a.filter(x=>x.v>=.5);
+ const want=docs.filter(d=>over(w,d[2])>=.5),ok=want.filter(d=>d[1]===sees),no=want.filter(d=>d[1]!==sees);
+ $('#na').textContent=`Orchestrator calls ${on.length} of 6 agents`;
+ $('#agents').innerHTML=a.map(x=>`<div class="ag ${x.v>=.5?'on':'off'}"><b>${x.t}</b><span class="bar"><i style="width:${x.v*100}%"></i></span></div>`).join('');
+ $('#ans').innerHTML=ok.length?ok.map((d,i)=>`${d[3]}<sup>${i+1}</sup>`).join(' '):'No permitted source answers this, so the request goes to a person.';
+ $('#src').innerHTML=ok.map((d,i)=>`<div class="src"><b>${i+1}. ${d[0]}</b></div>`).join('')+no.map(d=>`<div class="src no"><b>${d[0]}</b><span>Blocked for this role</span></div>`).join('');
+ $('#log').innerHTML=[['Request received',role],['Agents called',on.map(x=>x.t).join(', ')||'None'],['Access checked',`${ok.length} permitted, ${no.length} blocked`],['Sources cited',ok.map(d=>d[0]).join('; ')||'None'],[ok.length?'Answer returned':'Passed to a person','Trace saved']].map(([b,t])=>`<li><b>${b}</b>${t}</li>`).join('')};
+draw(controls('#c',{q:{l:'Request',v:'mri',opts:Object.fromEntries(Object.entries(asks).map(([k,v])=>[k,v[0]]))},role:{l:'Who is asking',v:'nurse',opts:{nurse:'Registered Nurse',md:'Medical Director',it:'Support analyst'}}},draw));
+const X=560;
+system('#sys',{w:1000,h:420,nodes:{user:[100,210,'Care team','nurses, directors','Registered Nurses and Medical Directors ask one system, whatever the task is.'],orc:[320,210,'Orchestrator','plans and routes','Reads each request, decides which agents are needed, and combines what they return.'],acl:[320,60,'Access controls','HIPAA-aligned','Decides what the person asking may see. In this picture the check happens before any document is read.'],log:[320,360,'Audit trail','every run','Keeps the agents called and the sources used, so a decision can be reviewed later.'],pa:[X,45,'PA agent','prior authorization','Works on prior authorization requests.'],icm:[X,111,'ICM agent','case management','Supports the ongoing management of a case.'],rag:[X,177,'RAG agent','cited answers','Answers from clinical guidelines and policies, with a citation for each claim.'],sn:[X,243,'ServiceNow agent','incident mapping','Maps a reported problem to incidents in ServiceNow.'],tr:[X,309,'Trending agent','repeat problems','Detects issues that many people are reporting.'],re:[X,375,'Resolution agent','known fixes','Applies a known fix at first contact, so fewer issues escalate twice.'],kb:[840,177,'Guidelines','and policies','The clinical text that answers are drawn from.'],inc:[840,309,'ServiceNow','incidents','The incident records behind the three support agents.']},
+edges:[['user','orc'],['acl','orc'],['orc','log'],...['pa','icm','rag','sn','tr','re'].map(x=>['orc',x]),['rag','kb'],['sn','inc'],['tr','inc'],['re','inc']],nh:48});
+}
+</script>
+
+</main>
+<footer class="next in"><a href="advocate.html"><span>Next project</span><span class="serif">Customer Advocate Agent</span></a></footer>
 </body>
 </html>

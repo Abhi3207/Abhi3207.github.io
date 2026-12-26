@@ -38,7 +38,7 @@ for i, (id, (name, lede, facts, repo)) in enumerate(P.items()):
 <title>{name} case study</title>
 <meta name="claude:search" content="Case study of {name}. {lede} Has a clickable architecture diagram, an interactive figure and notes on the design decisions, in an editorial layout.">
 <meta name="description" content="{lede}">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-p="{id}">
